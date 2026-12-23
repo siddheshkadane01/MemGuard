@@ -41,7 +41,7 @@
 | `M01` | FastAPI Skeleton, Settings & CI Gates | `v0.1.0` | `M00` | `[x]` | `feat/m01-fastapi-skeleton` |
 | `M02` | Docker Compose & Health Probes | `v0.1.0` | `M01` | `[x]` | `main` (M02 commit) |
 | `M03` | Async DB Engine, Dual Roles, RLS & Alembic | `v0.1.0` | `M02` | `[x]` | `main` (M03 commit) |
-| `M04` | Core Schema Migration & Seed Script | `v0.1.0` | `M03` | `[ ]` | — |
+| `M04` | Core Schema Migration & Seed Script | `v0.1.0` | `M03` | `[x]` | `95db762` |
 | `M05` | Repositories, Auth Bootstrap & RLS Tests | `v0.1.0` | `M04` | `[ ]` | — |
 | `M06` | Provider Contracts & First Provider Pair | `v0.2.0` | `M01`, `M05` | `[ ]` | — |
 | `M07` | Pre-LLM Guardrails & Candidate Extraction | `v0.2.0` | `M06` | `[ ]` | — |
@@ -160,6 +160,8 @@ Status legend: `[ ]` Pending · `[~]` In progress · `[x]` Done · `[-]` Deferre
   - `backend/migrations/versions/0001_initial_core_schema.py`
   - `backend/scripts/seed_data.py` *(2 tenants, 2 users, 1 agent, sample API keys, active `embedding_models` entry)*
   - `backend/scripts/create_api_key.py`
+  - `backend/tests/integration/test_core_schema.py`
+  - `backend/tests/unit/test_api_keys.py`
 - **Tables created:**
   - `tenants`, `users`, `agents`, `api_keys`
   - `embedding_models`
@@ -170,11 +172,11 @@ Status legend: `[ ]` Pending · `[~]` In progress · `[x]` Done · `[-]` Deferre
   - `memory_relations`
   - `audit_events` (UPDATE/DELETE revoked from `memguard_app` + immutability trigger)
 - **Tasks:**
-  - [ ] Define SQLAlchemy models using `extra_metadata` (never `metadata`).
-  - [ ] Enable `ENABLE ROW LEVEL SECURITY` + `FORCE ROW LEVEL SECURITY` on all tenant-scoped tables.
-  - [ ] Grant minimal DML permissions to `memguard_app` (`audit_events` INSERT/SELECT only).
-  - [ ] Verify upgrade **and** downgrade migrations cleanly.
-  - [ ] Add idempotent seed script.
+  - [x] Define SQLAlchemy models using `extra_metadata` (never `metadata`).
+  - [x] Enable `ENABLE ROW LEVEL SECURITY` + `FORCE ROW LEVEL SECURITY` on all tenant-scoped tables.
+  - [x] Grant minimal DML permissions to `memguard_app` (`audit_events` INSERT/SELECT only).
+  - [x] Verify upgrade **and** downgrade migrations cleanly.
+  - [x] Add idempotent seed script.
 - **Out of scope:** `memory_embeddings_*` table (created with exact locked model dimension in `M09`), `access_policies`, `conflict_cases`, `consolidation_jobs`, `erasure_requests`.
 - **DoD:** `alembic upgrade head && alembic downgrade base && alembic upgrade head` passes; `seed_data.py` is idempotent across two runs.
 - **Suggested commit:** `feat(db): add v2 core schema, rls policies, and seed scripts`
