@@ -21,8 +21,15 @@ packages = ["memguard"]
 warn_unused_ignores = true
 disallow_untyped_defs = true
 
+[[tool.mypy.overrides]]
+module = ["asyncpg", "asyncpg.*"]
+ignore_missing_imports = true
+
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 testpaths = ["backend/tests"]
 addopts = "-ra -q"
+markers = [
+    "integration: requires running PostgreSQL/pgvector and Redis services",
+]

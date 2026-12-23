@@ -39,7 +39,7 @@
 | :--- | :--- | :--- | :--- | :---: | :--- |
 | `M00` | Decisions Lock & Repo Bootstrap | `v0.1.0` | — | `[x]` | `main` (M00 commit) |
 | `M01` | FastAPI Skeleton, Settings & CI Gates | `v0.1.0` | `M00` | `[x]` | `feat/m01-fastapi-skeleton` |
-| `M02` | Docker Compose & Health Probes | `v0.1.0` | `M01` | `[ ]` | — |
+| `M02` | Docker Compose & Health Probes | `v0.1.0` | `M01` | `[x]` | `main` (M02 commit) |
 | `M03` | Async DB Engine, Dual Roles, RLS & Alembic | `v0.1.0` | `M02` | `[ ]` | — |
 | `M04` | Core Schema Migration & Seed Script | `v0.1.0` | `M03` | `[ ]` | — |
 | `M05` | Repositories, Auth Bootstrap & RLS Tests | `v0.1.0` | `M04` | `[ ]` | — |
@@ -122,9 +122,9 @@ Status legend: `[ ]` Pending · `[~]` In progress · `[x]` Done · `[-]` Deferre
   - `backend/src/memguard/api/routes/health.py` (add `/health/ready`)
   - `backend/tests/integration/test_infra_readiness.py`
 - **Tasks:**
-  - [ ] Define `postgres` (`pgvector/pgvector:pg16` with pgvector ≥ 0.8 verified), `redis`, and optional `backend` services with healthchecks and named volumes.
-  - [ ] Script distinct DB roles: `memguard_owner` (migrations only) vs. `memguard_app` (non-superuser, `NOBYPASSRLS`).
-  - [ ] Implement `/api/v1/health/ready` probing Postgres (including `vector` extension) and Redis without exposing credentials or stack traces.
+  - [x] Define `postgres` (`pgvector/pgvector:pg16` with pgvector ≥ 0.8 verified), `redis`, and optional `backend` services with healthchecks and named volumes.
+  - [x] Script distinct DB roles: `memguard_owner` (migrations only) vs. `memguard_app` (non-superuser, `NOBYPASSRLS`).
+  - [x] Implement `/api/v1/health/ready` probing Postgres (including `vector` extension) and Redis without exposing credentials or stack traces.
 - **Out of scope:** Production hardening, Celery workers, frontend container.
 - **DoD:** `docker compose up -d postgres redis` turns healthy; integration test confirms `memguard_app` has `rolsuper = false` and `rolbypassrls = false`, and `pgvector` version is logged/verified.
 - **Suggested commit:** `feat(infra): add docker compose with pgvector, redis, and dual db roles`

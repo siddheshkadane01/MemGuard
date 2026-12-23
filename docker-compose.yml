@@ -1,0 +1,82 @@
+# ==============================================================================
+# MemGuard Local Development Stack
+#
+# Quick start (infra only):  docker compose up -d postgres redis
+# Full stack (with API):     docker compose --profile app up -d --build
+#
+# Local dev only — not hardened for production deployment.
+# ==============================================================================
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: memguard-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-memguard}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres-dev-only}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - memguard_pgdata:/var/lib/postgresql/data
+      - ./docker/postgres/init-roles.sql:/docker-entrypoint-initdb.d/01-init-roles.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-memguard}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 5s
+
+  redis:
+    image: redis:7-alpine
+    container_name: memguard-redis
+    restart: unless-stopped
+    # Redis is strictly broker/short-lived cache — never source of truth.
+    command: ["redis-server", "--appendonly", "no"]
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-6379}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 2s
+
+  backend:
+    profiles: ["app"]
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: memguard-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      MEMGUARD_ENV: ${MEMGUARD_ENV:-dev}
+      MEMGUARD_LOG_LEVEL: ${MEMGUARD_LOG_LEVEL:-INFO}
+      MEMGUARD_LOG_FORMAT: ${MEMGUARD_LOG_FORMAT:-json}
+      MEMGUARD_DATABASE_URL: postgresql+asyncpg://memguard_app:change-me-app@postgres:5432/${POSTGRES_DB:-memguard}
+      MEMGUARD_MIGRATION_DATABASE_URL: postgresql+asyncpg://memguard_owner:change-me-owner@postgres:5432/${POSTGRES_DB:-memguard}
+      MEMGUARD_REDIS_URL: redis://redis:6379/0
+      MEMGUARD_API_KEY_PEPPER: ${MEMGUARD_API_KEY_PEPPER:-dev-only-change-me-pepper}
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health/live', timeout=3)",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+
+volumes:
+  memguard_pgdata:

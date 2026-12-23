@@ -153,3 +153,40 @@ async def test_standard_error_envelopes_and_no_leakage() -> None:
         assert r_500.status_code == 500
         assert r_500.json()["error"]["code"] == "internal_error"
         assert "sensitive internal db trace" not in r_500.text
+
+
+async def test_health_ready_unit_states(monkeypatch: pytest.MonkeyPatch) -> None:
+    from memguard.api.routes import health as health_module
+    from memguard.api.routes.health import DependencyStatus
+
+    app = create_app(
+        Settings(
+            env="test",
+            database_url="postgresql+asyncpg://u:supersecret@localhost:5432/memguard",
+            redis_url="redis://localhost:6379/0",
+        )
+    )
+    transport = ASGITransport(app=app)
+
+    async def ok_pg(_url: str | None) -> DependencyStatus:
+        return DependencyStatus(status="ok", details={"pgvector": "0.8.0"})
+
+    async def err_redis(_url: str | None) -> DependencyStatus:
+        return DependencyStatus(status="error", details={"reason": "unavailable"})
+
+    async def ok_redis(_url: str | None) -> DependencyStatus:
+        return DependencyStatus(status="ok")
+
+    async with AsyncClient(transport=transport, base_url="http://test") as client:
+        monkeypatch.setattr(health_module, "probe_postgres", ok_pg)
+        monkeypatch.setattr(health_module, "probe_redis", err_redis)
+        degraded = await client.get("/api/v1/health/ready")
+        assert degraded.status_code == 503
+        assert degraded.json()["status"] == "degraded"
+        assert "supersecret" not in degraded.text
+
+        monkeypatch.setattr(health_module, "probe_redis", ok_redis)
+        ready = await client.get("/api/v1/health/ready")
+        assert ready.status_code == 200
+        assert ready.json()["status"] == "ok"
+        assert ready.json()["checks"]["postgres"]["details"]["pgvector"] == "0.8.0"
