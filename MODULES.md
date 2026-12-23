@@ -40,7 +40,7 @@
 | `M00` | Decisions Lock & Repo Bootstrap | `v0.1.0` | — | `[x]` | `main` (M00 commit) |
 | `M01` | FastAPI Skeleton, Settings & CI Gates | `v0.1.0` | `M00` | `[x]` | `feat/m01-fastapi-skeleton` |
 | `M02` | Docker Compose & Health Probes | `v0.1.0` | `M01` | `[x]` | `main` (M02 commit) |
-| `M03` | Async DB Engine, Dual Roles, RLS & Alembic | `v0.1.0` | `M02` | `[ ]` | — |
+| `M03` | Async DB Engine, Dual Roles, RLS & Alembic | `v0.1.0` | `M02` | `[x]` | `main` (M03 commit) |
 | `M04` | Core Schema Migration & Seed Script | `v0.1.0` | `M03` | `[ ]` | — |
 | `M05` | Repositories, Auth Bootstrap & RLS Tests | `v0.1.0` | `M04` | `[ ]` | — |
 | `M06` | Provider Contracts & First Provider Pair | `v0.2.0` | `M01`, `M05` | `[ ]` | — |
@@ -142,10 +142,10 @@ Status legend: `[ ]` Pending · `[~]` In progress · `[x]` Done · `[-]` Deferre
   - `backend/migrations/env.py` (async migration runner using `memguard_owner`)
   - `backend/tests/integration/test_rls_session_helper.py`
 - **Tasks:**
-  - [ ] Implement `AuthContext(tenant_id, user_id, agent_id, roles, scopes, request_id)`.
-  - [ ] Implement `rls_transaction(ctx)` setting `app.tenant_id`, `app.user_id`, and `app.agent_id` via `SELECT set_config(..., true)` inside an explicit transaction.
-  - [ ] Configure Alembic to read `MIGRATION_DATABASE_URL` (`memguard_owner`) while runtime uses `DATABASE_URL` (`memguard_app`).
-  - [ ] Verify pooled-connection reuse does **not** leak `app.tenant_id` across sequential transactions.
+  - [x] Implement `AuthContext(tenant_id, user_id, agent_id, roles, scopes, request_id)`.
+  - [x] Implement `rls_transaction(ctx)` setting `app.tenant_id`, `app.user_id`, and `app.agent_id` via `SELECT set_config(..., true)` inside an explicit transaction.
+  - [x] Configure Alembic to read `MIGRATION_DATABASE_URL` (`memguard_owner`) while runtime uses `DATABASE_URL` (`memguard_app`).
+  - [x] Verify pooled-connection reuse does **not** leak `app.tenant_id` across sequential transactions.
 - **Out of scope:** Domain tables (handled in `M04`).
 - **DoD:** `uv run alembic current` connects cleanly; session-helper test proves `app.tenant_id` resets to empty/null after transaction commit/rollback on pooled connections.
 - **Suggested commit:** `feat(storage): add async engine, rls transaction helper, and alembic`

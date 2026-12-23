@@ -4,7 +4,7 @@
 
 > Making AI agents remember the right information, retrieve it at the right time, and use it safely.
 
-**Status:** `M00` — Repository bootstrap complete (no runtime implementation yet; following module-by-module execution in [`MODULES.md`](./MODULES.md)).
+**Status:** `M03` — Foundation complete through async storage, transaction-local RLS context, and Alembic; proceeding with module-by-module implementation in [`MODULES.md`](./MODULES.md).
 
 ---
 

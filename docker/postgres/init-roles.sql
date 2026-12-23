@@ -45,6 +45,16 @@ ALTER SCHEMA public OWNER TO memguard_owner;
 -- explicitly by Alembic migrations (keeping audit_events append-only).
 GRANT USAGE ON SCHEMA public TO memguard_app;
 
--- Ensure database connectivity for both roles.
-GRANT CONNECT ON DATABASE memguard TO memguard_owner;
-GRANT CONNECT ON DATABASE memguard TO memguard_app;
+-- Ensure database connectivity for both roles in the active database.
+DO $$
+BEGIN
+    EXECUTE format(
+        'GRANT CONNECT ON DATABASE %I TO memguard_owner',
+        current_database()
+    );
+    EXECUTE format(
+        'GRANT CONNECT ON DATABASE %I TO memguard_app',
+        current_database()
+    );
+END
+$$;
