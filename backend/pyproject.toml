@@ -6,7 +6,6 @@ build-backend = "hatchling.build"
 name = "memguard"
 version = "0.1.0"
 description = "Governed Adaptive Memory Framework for General-Purpose AI Agents"
-readme = "../README.md"
 requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.115,<1.0",

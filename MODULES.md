@@ -38,7 +38,7 @@
 | ID | Module | Milestone | Depends On | Status | Commit / PR |
 | :--- | :--- | :--- | :--- | :---: | :--- |
 | `M00` | Decisions Lock & Repo Bootstrap | `v0.1.0` | — | `[x]` | `main` (M00 commit) |
-| `M01` | FastAPI Skeleton, Settings & CI Gates | `v0.1.0` | `M00` | `[ ]` | — |
+| `M01` | FastAPI Skeleton, Settings & CI Gates | `v0.1.0` | `M00` | `[x]` | `feat/m01-fastapi-skeleton` |
 | `M02` | Docker Compose & Health Probes | `v0.1.0` | `M01` | `[ ]` | — |
 | `M03` | Async DB Engine, Dual Roles, RLS & Alembic | `v0.1.0` | `M02` | `[ ]` | — |
 | `M04` | Core Schema Migration & Seed Script | `v0.1.0` | `M03` | `[ ]` | — |
@@ -100,12 +100,12 @@ Status legend: `[ ]` Pending · `[~]` In progress · `[x]` Done · `[-]` Deferre
   - `backend/tests/unit/test_config_and_health.py`
   - `.github/workflows/ci.yml`
 - **Tasks:**
-  - [ ] Add Pydantic Settings config (env validation, no hardcoded secrets).
-  - [ ] Configure `structlog` JSON/console logging with request-ID correlation and sensitive-field redaction keys.
-  - [ ] Create FastAPI app factory with standard error envelope (`code`, `message`, `request_id`, `details`).
-  - [ ] Add `/api/v1/health/live` endpoint.
-  - [ ] Write AST/import test verifying core packages never import `langgraph`, `langchain*`, or `mcp`.
-  - [ ] Add GitHub Actions CI running `ruff`, `mypy`, and `pytest`.
+  - [x] Add Pydantic Settings config (env validation, no hardcoded secrets).
+  - [x] Configure `structlog` JSON/console logging with request-ID correlation and sensitive-field redaction keys.
+  - [x] Create FastAPI app factory with standard error envelope (`code`, `message`, `request_id`, `details`).
+  - [x] Add `/api/v1/health/live` endpoint.
+  - [x] Write AST/import test verifying core packages never import `langgraph`, `langchain*`, or `mcp`.
+  - [x] Add GitHub Actions CI running `ruff`, `mypy`, and `pytest`.
 - **Out of scope:** Database connections, auth, memory domain models.
 - **DoD:** `uv run pytest`, `uv run ruff check .`, and `uv run mypy backend/src` all pass; `/api/v1/health/live` returns `200`.
 - **Suggested commit:** `feat(api): add fastapi skeleton, typed settings, and ci gates`
