@@ -30,7 +30,7 @@ class TimestampMixin:
 
 
 class TenantMixin:
-    tenant_id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), nullable=False, index=True)
+    tenant_id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), nullable=False)
 
 
 class VersionMixin:

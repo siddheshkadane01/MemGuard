@@ -9,7 +9,7 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 
 from memguard.core.config import get_settings
 from memguard.core.exceptions import ConfigurationError
-from memguard.storage.base import Base
+from memguard.storage.models import Base
 
 config = context.config
 
