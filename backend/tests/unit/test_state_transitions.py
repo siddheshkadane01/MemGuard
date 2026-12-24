@@ -58,6 +58,38 @@ def test_candidate_terminal_states_cannot_be_reopened() -> None:
         )
 
 
+def test_review_candidate_can_expire_only_through_system_authority() -> None:
+    validate_candidate_transition(
+        CandidateStatus.NEEDS_REVIEW,
+        CandidateStatus.EXPIRED,
+        TransitionActor(ActorRole.SYSTEM),
+        owner_id=uuid4(),
+    )
+    with pytest.raises(AuthorizationError):
+        validate_candidate_transition(
+            CandidateStatus.NEEDS_REVIEW,
+            CandidateStatus.EXPIRED,
+            TransitionActor(ActorRole.OWNER, uuid4()),
+            owner_id=uuid4(),
+        )
+
+
+def test_pending_candidate_can_expire_only_through_system_authority() -> None:
+    validate_candidate_transition(
+        CandidateStatus.PENDING,
+        CandidateStatus.EXPIRED,
+        TransitionActor(ActorRole.SYSTEM),
+        owner_id=uuid4(),
+    )
+    with pytest.raises(AuthorizationError):
+        validate_candidate_transition(
+            CandidateStatus.PENDING,
+            CandidateStatus.EXPIRED,
+            TransitionActor(ActorRole.OWNER, uuid4()),
+            owner_id=uuid4(),
+        )
+
+
 def test_agents_can_flag_but_cannot_expire_or_reactivate_memories() -> None:
     memory_owner = uuid4()
     agent_id = uuid4()

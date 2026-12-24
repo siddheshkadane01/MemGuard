@@ -51,11 +51,19 @@ def _settings() -> Settings:
     )
 
 
-def _context() -> AuthContext:
+def _context(
+    *,
+    user_id: UUID = USER_ONE,
+    agent_id: UUID | None = AGENT_ONE,
+    roles: tuple[str, ...] = (),
+    scopes: tuple[str, ...] = (),
+) -> AuthContext:
     return AuthContext(
         tenant_id=TENANT_ONE,
-        user_id=USER_ONE,
-        agent_id=AGENT_ONE,
+        user_id=user_id,
+        agent_id=agent_id,
+        roles=roles,
+        scopes=scopes,
     )
 
 
@@ -117,18 +125,25 @@ async def test_memory_updates_snapshot_old_version_and_reject_stale_writes() -> 
             },
             change_reason="Owner correction",
             actor=TransitionActor(ActorRole.OWNER, USER_ONE),
+            context=_context(),
             request_id="memory-update-test",
         )
         assert updated.version == 2
         assert updated.content == "The favorite color is green."
 
     async with rls_transaction(_context(), settings=settings) as session:
-        versions = await MemoryRepository(session).list_versions(memory_id)
+        versions = await MemoryRepository(session).list_versions(
+            memory_id,
+            context=_context(),
+        )
         assert len(versions) == 1
         assert versions[0].version_number == 1
         assert versions[0].snapshot["content"] == "The favorite color is blue."
         assert versions[0].change_reason == "Owner correction"
-        events = await AuditRepository(session).list_for_memory(memory_id)
+        events = await AuditRepository(session).list_for_memory(
+            memory_id,
+            context=_context(),
+        )
         assert len(events) == 1
         assert events[0].event_data["from_version"] == 1
         assert events[0].event_data["to_version"] == 2
@@ -139,6 +154,7 @@ async def test_memory_updates_snapshot_old_version_and_reject_stale_writes() -> 
                 changes={"summary": "stale write"},
                 change_reason="stale update",
                 actor=TransitionActor(ActorRole.OWNER, USER_ONE),
+                context=_context(),
             )
         assert error.value.details == {"expected_version": 1, "actual_version": 2}
 
@@ -147,6 +163,23 @@ async def test_memory_updates_snapshot_old_version_and_reject_stale_writes() -> 
         assert persisted is not None
         assert persisted.version == 2
         assert persisted.summary is None
+
+    other_owner_context = _context(user_id=uuid4(), agent_id=uuid4())
+    async with rls_transaction(other_owner_context, settings=settings) as session:
+        assert (
+            await MemoryRepository(session).list_versions(
+                memory_id,
+                context=other_owner_context,
+            )
+            == []
+        )
+        assert (
+            await AuditRepository(session).list_for_memory(
+                memory_id,
+                context=other_owner_context,
+            )
+            == []
+        )
 
 
 @pytest.mark.integration
@@ -176,19 +209,170 @@ async def test_candidate_review_transition_records_actor_and_audit_event() -> No
             candidate_id,
             CandidateStatus.REJECTED,
             TransitionActor(ActorRole.OWNER, USER_ONE),
+            context=_context(),
             decision_reason="Owner rejected the candidate.",
             request_id="candidate-review-test",
         )
         assert candidate.status == CandidateStatus.REJECTED.value
         assert candidate.reviewed_by == USER_ONE
         assert candidate.reviewed_at is not None
-        events = await AuditRepository(session).list_for_candidate(candidate_id)
+        events = await AuditRepository(session).list_for_candidate(
+            candidate_id,
+            context=_context(),
+        )
         assert len(events) == 1
         assert events[0].event_data == {
             "from_status": CandidateStatus.NEEDS_REVIEW.value,
             "to_status": CandidateStatus.REJECTED.value,
             "actor_role": ActorRole.OWNER.value,
         }
+
+    other_owner_context = _context(user_id=uuid4(), agent_id=uuid4())
+    async with rls_transaction(other_owner_context, settings=settings) as session:
+        assert (
+            await AuditRepository(session).list_for_candidate(
+                candidate_id,
+                context=other_owner_context,
+            )
+            == []
+        )
+
+
+@pytest.mark.integration
+async def test_memory_repository_enforces_owner_agent_and_tenant_shared_scopes() -> None:
+    settings = _settings()
+    await _seed(settings)
+    owner_private_id = uuid4()
+    agent_private_id = uuid4()
+    tenant_shared_id = uuid4()
+    memory_specs = (
+        (owner_private_id, "user_private", USER_ONE, AGENT_ONE),
+        (agent_private_id, "agent_private", USER_ONE, AGENT_ONE),
+        (tenant_shared_id, "tenant_shared", USER_ONE, AGENT_ONE),
+    )
+
+    async with rls_transaction(_context(), settings=settings) as session:
+        for memory_id, scope, owner_id, agent_id in memory_specs:
+            await MemoryRepository(session).add(
+                Memory(
+                    id=memory_id,
+                    tenant_id=TENANT_ONE,
+                    owner_id=owner_id,
+                    agent_id=agent_id,
+                    scope=scope,
+                    memory_type="semantic",
+                    volatility_class="durable",
+                    content=f"Test memory for {scope}.",
+                    content_hash=(
+                        "d" if scope == "user_private" else "e" if scope == "agent_private" else "f"
+                    )
+                    * 64,
+                    confidence=0.9,
+                    trust_level=0.8,
+                    importance=0.7,
+                )
+            )
+
+    async with rls_transaction(_context(), settings=settings) as session:
+        repository = MemoryRepository(session)
+        assert await repository.get(owner_private_id, context=_context()) is not None
+        assert await repository.get(agent_private_id, context=_context()) is not None
+        assert await repository.get(tenant_shared_id, context=_context()) is None
+
+    other_owner_context = _context(user_id=uuid4(), agent_id=uuid4())
+    async with rls_transaction(other_owner_context, settings=settings) as session:
+        repository = MemoryRepository(session)
+        assert await repository.get(owner_private_id, context=other_owner_context) is None
+        assert await repository.get(agent_private_id, context=other_owner_context) is None
+
+    shared_context = _context(scopes=("memory:tenant_shared",))
+    async with rls_transaction(shared_context, settings=settings) as session:
+        memory = await MemoryRepository(session).get(
+            tenant_shared_id,
+            context=shared_context,
+        )
+        assert memory is not None
+
+
+@pytest.mark.integration
+async def test_candidate_repository_hides_other_owners_within_tenant() -> None:
+    settings = _settings()
+    await _seed(settings)
+    candidate_id = uuid4()
+    candidate = MemoryCandidate(
+        id=candidate_id,
+        tenant_id=TENANT_ONE,
+        owner_id=USER_ONE,
+        agent_id=AGENT_ONE,
+        scope="user_private",
+        memory_type="semantic",
+        volatility_class="durable",
+        content="An owner-scoped candidate.",
+        content_hash="9" * 64,
+        source_type="test",
+        status=CandidateStatus.PENDING.value,
+    )
+
+    async with rls_transaction(_context(), settings=settings) as session:
+        await CandidateRepository(session).add(candidate)
+
+    other_owner_context = _context(user_id=uuid4(), agent_id=uuid4())
+    async with rls_transaction(other_owner_context, settings=settings) as session:
+        assert (
+            await CandidateRepository(session).get(
+                candidate_id,
+                context=other_owner_context,
+            )
+            is None
+        )
+
+
+@pytest.mark.integration
+async def test_candidate_repository_enforces_agent_and_shared_scopes() -> None:
+    settings = _settings()
+    await _seed(settings)
+    agent_private_id = uuid4()
+    user_shared_id = uuid4()
+    tenant_shared_id = uuid4()
+
+    async with rls_transaction(_context(), settings=settings) as session:
+        for candidate_id, scope in (
+            (agent_private_id, "agent_private"),
+            (user_shared_id, "user_shared_agents"),
+            (tenant_shared_id, "tenant_shared"),
+        ):
+            await CandidateRepository(session).add(
+                MemoryCandidate(
+                    id=candidate_id,
+                    tenant_id=TENANT_ONE,
+                    owner_id=USER_ONE,
+                    agent_id=AGENT_ONE,
+                    scope=scope,
+                    memory_type="semantic",
+                    volatility_class="durable",
+                    content=f"Candidate for {scope}.",
+                    content_hash=uuid4().hex * 2,
+                    source_type="test",
+                    status=CandidateStatus.PENDING.value,
+                )
+            )
+
+    other_agent_context = _context(agent_id=uuid4())
+    async with rls_transaction(other_agent_context, settings=settings) as session:
+        repository = CandidateRepository(session)
+        assert await repository.get(agent_private_id, context=other_agent_context) is None
+        assert await repository.get(user_shared_id, context=other_agent_context) is not None
+        assert await repository.get(tenant_shared_id, context=other_agent_context) is None
+
+    shared_context = _context(agent_id=uuid4(), scopes=("memory:tenant_shared",))
+    async with rls_transaction(shared_context, settings=settings) as session:
+        assert (
+            await CandidateRepository(session).get(
+                tenant_shared_id,
+                context=shared_context,
+            )
+            is not None
+        )
 
 
 @pytest.mark.integration

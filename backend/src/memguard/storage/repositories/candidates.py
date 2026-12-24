@@ -6,13 +6,16 @@ from uuid import UUID
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from memguard.core.exceptions import NotFoundError, ValidationError
+from memguard.core.context import AuthContext
+from memguard.core.exceptions import AuthorizationError, NotFoundError, ValidationError
 from memguard.memory.types import (
+    ActorRole,
     CandidateStatus,
     TransitionActor,
     validate_candidate_transition,
 )
 from memguard.storage.models import AuditEvent, MemoryCandidate
+from memguard.storage.repositories.access import candidate_access_filter, has_admin_access
 
 
 class CandidateRepository:
@@ -24,9 +27,18 @@ class CandidateRepository:
         await self._session.flush()
         return candidate
 
-    async def get(self, candidate_id: UUID) -> MemoryCandidate | None:
+    async def get(
+        self,
+        candidate_id: UUID,
+        *,
+        context: AuthContext,
+    ) -> MemoryCandidate | None:
         return await self._session.scalar(
-            select(MemoryCandidate).where(MemoryCandidate.id == candidate_id)
+            select(MemoryCandidate).where(
+                MemoryCandidate.id == candidate_id,
+                MemoryCandidate.tenant_id == context.tenant_id,
+                candidate_access_filter(context),
+            )
         )
 
     async def transition(
@@ -35,6 +47,7 @@ class CandidateRepository:
         target: CandidateStatus,
         actor: TransitionActor,
         *,
+        context: AuthContext | None = None,
         admitted_memory_id: UUID | None = None,
         decision_reason: str | None = None,
         policy_version: str | None = None,
@@ -42,9 +55,21 @@ class CandidateRepository:
         score_breakdown: dict[str, object] | None = None,
         request_id: str | None = None,
     ) -> MemoryCandidate:
-        candidate = await self._session.scalar(
-            select(MemoryCandidate).where(MemoryCandidate.id == candidate_id).with_for_update()
-        )
+        if actor.role in {ActorRole.OWNER, ActorRole.ADMIN}:
+            if context is None or actor.actor_id != context.user_id:
+                raise AuthorizationError()
+            if actor.role is ActorRole.ADMIN and not has_admin_access(context):
+                raise AuthorizationError()
+        elif context is not None or actor.role is not ActorRole.SYSTEM:
+            raise AuthorizationError()
+
+        statement = select(MemoryCandidate).where(MemoryCandidate.id == candidate_id)
+        if context is not None:
+            statement = statement.where(
+                MemoryCandidate.tenant_id == context.tenant_id,
+                candidate_access_filter(context),
+            )
+        candidate = await self._session.scalar(statement.with_for_update())
         if candidate is None:
             raise NotFoundError()
 

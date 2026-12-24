@@ -71,6 +71,11 @@ def validate_candidate_transition(
             raise AuthorizationError()
         return
 
+    if current is CandidateStatus.NEEDS_REVIEW and target is CandidateStatus.EXPIRED:
+        if actor.role is not ActorRole.SYSTEM:
+            raise AuthorizationError()
+        return
+
     if current is CandidateStatus.NEEDS_REVIEW and target in {
         CandidateStatus.ADMITTED,
         CandidateStatus.REJECTED,

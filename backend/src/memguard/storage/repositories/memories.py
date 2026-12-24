@@ -6,6 +6,7 @@ from uuid import UUID
 from sqlalchemy import func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from memguard.core.context import AuthContext
 from memguard.core.exceptions import (
     AuthorizationError,
     NotFoundError,
@@ -19,6 +20,7 @@ from memguard.memory.types import (
     validate_memory_transition,
 )
 from memguard.storage.models import AuditEvent, Memory, MemoryVersion
+from memguard.storage.repositories.access import has_admin_access, memory_access_filter
 
 _MUTABLE_FIELDS = frozenset(
     {
@@ -82,8 +84,14 @@ class MemoryRepository:
         await self._session.flush()
         return memory
 
-    async def get(self, memory_id: UUID) -> Memory | None:
-        return await self._session.scalar(select(Memory).where(Memory.id == memory_id))
+    async def get(self, memory_id: UUID, *, context: AuthContext) -> Memory | None:
+        return await self._session.scalar(
+            select(Memory).where(
+                Memory.id == memory_id,
+                Memory.tenant_id == context.tenant_id,
+                memory_access_filter(context),
+            )
+        )
 
     async def update(
         self,
@@ -93,6 +101,7 @@ class MemoryRepository:
         changes: dict[str, object],
         change_reason: str,
         actor: TransitionActor,
+        context: AuthContext | None,
         request_id: str | None = None,
     ) -> Memory:
         if expected_version < 1:
@@ -108,9 +117,35 @@ class MemoryRepository:
                 details={"fields": sorted(invalid_fields)},
             )
 
-        memory = await self._session.scalar(
-            select(Memory).where(Memory.id == memory_id).with_for_update()
-        )
+        if actor.role is ActorRole.OWNER:
+            if context is None or actor.actor_id != context.user_id:
+                raise AuthorizationError()
+        elif actor.role is ActorRole.ADMIN:
+            if (
+                context is None
+                or actor.actor_id != context.user_id
+                or not has_admin_access(context)
+            ):
+                raise AuthorizationError()
+        elif actor.role is ActorRole.AGENT:
+            if context is None or actor.actor_id != context.agent_id:
+                raise AuthorizationError()
+        elif context is not None or actor.role not in {
+            ActorRole.SYSTEM,
+            ActorRole.WORKER,
+            ActorRole.GOVERNANCE,
+            ActorRole.ERASURE_JOB,
+            ActorRole.REVALIDATION,
+        }:
+            raise AuthorizationError()
+
+        statement = select(Memory).where(Memory.id == memory_id)
+        if context is not None:
+            statement = statement.where(
+                Memory.tenant_id == context.tenant_id,
+                memory_access_filter(context),
+            )
+        memory = await self._session.scalar(statement.with_for_update())
         if memory is None:
             raise NotFoundError()
         if memory.version != expected_version:
@@ -119,12 +154,8 @@ class MemoryRepository:
                 actual_version=memory.version,
             )
 
-        if actor.role is ActorRole.OWNER and actor.actor_id != memory.owner_id:
-            raise AuthorizationError()
         if actor.role is ActorRole.AGENT and actor.actor_id != memory.agent_id:
             raise AuthorizationError()
-        if actor.role is ActorRole.ADMIN and actor.actor_id is None:
-            raise AuthorizationError("An administrator identity is required.")
         if actor.role is ActorRole.ERASURE_JOB and set(changes) != {"status"}:
             raise AuthorizationError()
         if actor.role is ActorRole.AGENT and set(changes) != {"status"}:
@@ -198,10 +229,24 @@ class MemoryRepository:
         await self._session.refresh(updated)
         return updated
 
-    async def list_versions(self, memory_id: UUID) -> list[MemoryVersion]:
+    async def list_versions(
+        self,
+        memory_id: UUID,
+        *,
+        context: AuthContext,
+    ) -> list[MemoryVersion]:
         result = await self._session.scalars(
             select(MemoryVersion)
+            .join(
+                Memory,
+                (MemoryVersion.tenant_id == Memory.tenant_id)
+                & (MemoryVersion.memory_id == Memory.id),
+            )
             .where(MemoryVersion.memory_id == memory_id)
+            .where(
+                Memory.tenant_id == context.tenant_id,
+                memory_access_filter(context),
+            )
             .order_by(MemoryVersion.version_number.desc())
         )
         return list(result.all())

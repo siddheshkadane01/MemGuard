@@ -41,7 +41,7 @@
 | `M01` | FastAPI Skeleton, Settings & CI Gates | `v0.1.0` | `M00` | `[x]` | `feat/m01-fastapi-skeleton` |
 | `M02` | Docker Compose & Health Probes | `v0.1.0` | `M01` | `[x]` | `main` (M02 commit) |
 | `M03` | Async DB Engine, Dual Roles, RLS & Alembic | `v0.1.0` | `M02` | `[x]` | `main` (M03 commit) |
-| `M04` | Core Schema Migration & Seed Script | `v0.1.0` | `M03` | `[x]` | `95db762` |
+| `M04` | Core Schema Migration & Seed Script | `v0.1.0` | `M03` | `[x]` | `7301e26` |
 | `M05` | Repositories, Auth Bootstrap & RLS Tests | `v0.1.0` | `M04` | `[x]` | `main` |
 | `M06` | Provider Contracts & First Provider Pair | `v0.2.0` | `M01`, `M05` | `[ ]` | — |
 | `M07` | Pre-LLM Guardrails & Candidate Extraction | `v0.2.0` | `M06` | `[ ]` | — |

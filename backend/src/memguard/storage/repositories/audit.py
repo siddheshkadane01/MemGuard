@@ -5,7 +5,12 @@ from uuid import UUID
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from memguard.storage.models import AuditEvent
+from memguard.core.context import AuthContext
+from memguard.storage.models import AuditEvent, Memory, MemoryCandidate
+from memguard.storage.repositories.access import (
+    candidate_access_filter,
+    memory_access_filter,
+)
 
 
 class AuditRepository:
@@ -21,13 +26,22 @@ class AuditRepository:
         self,
         memory_id: UUID,
         *,
+        context: AuthContext,
         limit: int = 100,
     ) -> list[AuditEvent]:
         if limit < 1:
             raise ValueError("limit must be positive.")
         result = await self._session.scalars(
             select(AuditEvent)
-            .where(AuditEvent.memory_id == memory_id)
+            .join(
+                Memory,
+                (AuditEvent.tenant_id == Memory.tenant_id) & (AuditEvent.memory_id == Memory.id),
+            )
+            .where(
+                AuditEvent.memory_id == memory_id,
+                AuditEvent.tenant_id == context.tenant_id,
+                memory_access_filter(context),
+            )
             .order_by(AuditEvent.created_at.desc(), AuditEvent.id.desc())
             .limit(limit)
         )
@@ -37,13 +51,23 @@ class AuditRepository:
         self,
         candidate_id: UUID,
         *,
+        context: AuthContext,
         limit: int = 100,
     ) -> list[AuditEvent]:
         if limit < 1:
             raise ValueError("limit must be positive.")
         result = await self._session.scalars(
             select(AuditEvent)
-            .where(AuditEvent.candidate_id == candidate_id)
+            .join(
+                MemoryCandidate,
+                (AuditEvent.tenant_id == MemoryCandidate.tenant_id)
+                & (AuditEvent.candidate_id == MemoryCandidate.id),
+            )
+            .where(
+                AuditEvent.candidate_id == candidate_id,
+                AuditEvent.tenant_id == context.tenant_id,
+                candidate_access_filter(context),
+            )
             .order_by(AuditEvent.created_at.desc(), AuditEvent.id.desc())
             .limit(limit)
         )
