@@ -1,0 +1,93 @@
+"""Tenant-scoped candidate persistence and governed state transitions."""
+
+from datetime import UTC, datetime
+from uuid import UUID
+
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from memguard.core.exceptions import NotFoundError, ValidationError
+from memguard.memory.types import (
+    CandidateStatus,
+    TransitionActor,
+    validate_candidate_transition,
+)
+from memguard.storage.models import AuditEvent, MemoryCandidate
+
+
+class CandidateRepository:
+    def __init__(self, session: AsyncSession) -> None:
+        self._session = session
+
+    async def add(self, candidate: MemoryCandidate) -> MemoryCandidate:
+        self._session.add(candidate)
+        await self._session.flush()
+        return candidate
+
+    async def get(self, candidate_id: UUID) -> MemoryCandidate | None:
+        return await self._session.scalar(
+            select(MemoryCandidate).where(MemoryCandidate.id == candidate_id)
+        )
+
+    async def transition(
+        self,
+        candidate_id: UUID,
+        target: CandidateStatus,
+        actor: TransitionActor,
+        *,
+        admitted_memory_id: UUID | None = None,
+        decision_reason: str | None = None,
+        policy_version: str | None = None,
+        admission_score: float | None = None,
+        score_breakdown: dict[str, object] | None = None,
+        request_id: str | None = None,
+    ) -> MemoryCandidate:
+        candidate = await self._session.scalar(
+            select(MemoryCandidate).where(MemoryCandidate.id == candidate_id).with_for_update()
+        )
+        if candidate is None:
+            raise NotFoundError()
+
+        current = CandidateStatus(candidate.status)
+        validate_candidate_transition(
+            current,
+            target,
+            actor,
+            owner_id=candidate.owner_id,
+        )
+        if target is CandidateStatus.ADMITTED:
+            if admitted_memory_id is None:
+                raise ValidationError("admitted_memory_id is required when admitting a candidate.")
+            candidate.admitted_memory_id = admitted_memory_id
+        elif admitted_memory_id is not None:
+            raise ValidationError("admitted_memory_id is only valid for admitted candidates.")
+
+        candidate.status = target.value
+        if decision_reason is not None:
+            candidate.decision_reason = decision_reason
+        if policy_version is not None:
+            candidate.policy_version = policy_version
+        if admission_score is not None:
+            candidate.admission_score = admission_score
+        if score_breakdown is not None:
+            candidate.score_breakdown = score_breakdown
+        if current is CandidateStatus.NEEDS_REVIEW:
+            candidate.reviewed_by = actor.actor_id
+            candidate.reviewed_at = datetime.now(UTC)
+
+        self._session.add(
+            AuditEvent(
+                tenant_id=candidate.tenant_id,
+                candidate_id=candidate.id,
+                actor_id=actor.actor_id,
+                event_type="candidate.status_changed",
+                event_data={
+                    "from_status": current.value,
+                    "to_status": target.value,
+                    "actor_role": actor.role.value,
+                },
+                request_id=request_id,
+            )
+        )
+        await self._session.flush()
+        return candidate

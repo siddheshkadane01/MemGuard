@@ -42,7 +42,7 @@
 | `M02` | Docker Compose & Health Probes | `v0.1.0` | `M01` | `[x]` | `main` (M02 commit) |
 | `M03` | Async DB Engine, Dual Roles, RLS & Alembic | `v0.1.0` | `M02` | `[x]` | `main` (M03 commit) |
 | `M04` | Core Schema Migration & Seed Script | `v0.1.0` | `M03` | `[x]` | `95db762` |
-| `M05` | Repositories, Auth Bootstrap & RLS Tests | `v0.1.0` | `M04` | `[ ]` | — |
+| `M05` | Repositories, Auth Bootstrap & RLS Tests | `v0.1.0` | `M04` | `[x]` | `main` |
 | `M06` | Provider Contracts & First Provider Pair | `v0.2.0` | `M01`, `M05` | `[ ]` | — |
 | `M07` | Pre-LLM Guardrails & Candidate Extraction | `v0.2.0` | `M06` | `[ ]` | — |
 | `M08` | Initial Admission Engine | `v0.2.0` | `M05`, `M07` | `[ ]` | — |
@@ -190,15 +190,17 @@ Status legend: `[ ]` Pending · `[~]` In progress · `[x]` Done · `[-]` Deferre
   - `backend/src/memguard/memory/types.py` (domain enums, state transition validator)
   - `backend/src/memguard/storage/repositories/` (`candidates.py`, `memories.py`, `audit.py`, `api_keys.py`)
   - `backend/src/memguard/api/auth.py` (hashed API-key verifier → `AuthContext` FastAPI dependency)
+  - `backend/migrations/versions/0002_api_key_auth_lookup.py` (digest-scoped lookup before tenant context)
+  - `backend/tests/unit/test_auth.py`
   - `backend/tests/unit/test_state_transitions.py`
   - `backend/tests/integration/test_repositories_and_locking.py`
   - `backend/tests/security/test_rls_isolation.py`
 - **Tasks:**
-  - [ ] Encode allowed state transitions for both `memory_candidates` and `memories` with explicit actor authority checks.
-  - [ ] Implement repositories supporting optimistic locking (`WHERE id = :id AND version = :expected_version` → typed conflict error).
-  - [ ] Capture `memory_versions` snapshot automatically on every canonical memory update.
-  - [ ] Implement SHA-256/HMAC hashed API-key verification returning trusted `AuthContext`.
-  - [ ] Write security tests running as `memguard_app`:
+  - [x] Encode allowed state transitions for both `memory_candidates` and `memories` with explicit actor authority checks.
+  - [x] Implement repositories supporting optimistic locking (`WHERE id = :id AND version = :expected_version` → typed conflict error).
+  - [x] Capture `memory_versions` snapshot automatically on every canonical memory update.
+  - [x] Implement SHA-256/HMAC hashed API-key verification returning trusted `AuthContext`.
+  - [x] Write security tests running as `memguard_app`:
     - Unset `app.tenant_id` returns zero rows.
     - Tenant B cannot read/update/delete Tenant A's rows even knowing UUIDs.
     - Cross-tenant `INSERT` with spoofed `tenant_id` fails RLS `WITH CHECK`.

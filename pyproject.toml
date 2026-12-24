@@ -32,4 +32,6 @@ testpaths = ["backend/tests"]
 addopts = "-ra -q"
 markers = [
     "integration: requires running PostgreSQL/pgvector and Redis services",
+    "security: verifies authentication, authorization, and tenant isolation",
+    "security: verifies authentication, authorization, and tenant isolation",
 ]

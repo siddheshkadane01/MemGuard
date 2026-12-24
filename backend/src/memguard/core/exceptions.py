@@ -63,6 +63,28 @@ class ConflictError(MemGuardError):
     default_message = "Resource conflict."
 
 
+class VersionConflictError(ConflictError):
+    """Raised when an optimistic update uses a stale version."""
+
+    default_code = "version_conflict"
+    default_message = "Resource version is out of date."
+
+    def __init__(self, *, expected_version: int, actual_version: int) -> None:
+        super().__init__(
+            details={
+                "expected_version": expected_version,
+                "actual_version": actual_version,
+            }
+        )
+
+
+class StateTransitionError(ValidationError):
+    """Raised when a requested lifecycle transition is not permitted."""
+
+    default_code = "invalid_state_transition"
+    default_message = "The requested state transition is not permitted."
+
+
 class RateLimitError(MemGuardError):
     default_code = "rate_limit_exceeded"
     default_status_code = 429
