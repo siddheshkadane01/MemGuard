@@ -45,7 +45,7 @@
 | `M05` | Repositories, Auth Bootstrap & RLS Tests | `v0.1.0` | `M04` | `[x]` | `main` |
 | `M06` | Provider Contracts & First Provider Pair | `v0.2.0` | `M01`, `M05` | `[x]` | `main` |
 | `M07` | Pre-LLM Guardrails & Candidate Extraction | `v0.2.0` | `M06` | `[x]` | `main` |
-| `M08` | Initial Admission Engine | `v0.2.0` | `M05`, `M07` | `[ ]` | — |
+| `M08` | Initial Admission Engine | `v0.2.0` | `M05`, `M07` | `[x]` | `main` |
 | `M09` | Dimension-Typed Vector Store & Hybrid Search | `v0.2.0` | `M06`, `M08` | `[ ]` | — |
 | `M10` | Core REST API (`/api/v1`) & Anti-Oracle Tests | `v0.2.0` | `M08`, `M09` | `[ ]` | — |
 | `M11` | LangGraph Adapter, Cross-Thread Demo & `smoke_v1` | `v0.2.0` | `M10` | `[ ]` | — |
@@ -261,10 +261,10 @@ Status legend: `[ ]` Pending · `[~]` In progress · `[x]` Done · `[-]` Deferre
   - `backend/tests/unit/test_admission_engine.py`
   - `backend/tests/integration/test_admission_flow.py`
 - **Tasks:**
-  - [ ] Implement Stage 1 deterministic gates (secret block, `volatile_ephemeral` reject, exact `content_hash` dedup → `duplicate` + confirmation bump).
-  - [ ] Implement Stage 2 configurable weighted formula `A(c)` with normalized `[0, 1]` signals and `policy_version`.
-  - [ ] Route decisions to `admitted` (creates `memories` + `memory_sources` + initial `memory_versions` snapshot), `needs_review`, `rejected`, or `duplicate`.
-  - [ ] Emit erasure-safe `audit_events` for every decision (IDs/hashes/scores only).
+- [x] Implement Stage 1 deterministic gates (secret block, `volatile_ephemeral` reject, exact `content_hash` dedup → `duplicate` + confirmation bump).
+- [x] Implement Stage 2 configurable weighted formula `A(c)` with normalized `[0, 1]` signals and `policy_version`.
+- [x] Route decisions to `admitted` (creates `memories` + `memory_sources` + initial `memory_versions` snapshot), `needs_review`, `rejected`, or `duplicate`.
+- [x] Emit erasure-safe `audit_events` for every decision (IDs/hashes/scores only).
 - **DoD:** Integration tests confirm admitted items appear in `memories`, while rejected/volatile/needs_review items stay exclusively in `memory_candidates` and emit audit records.
 - **Suggested commit:** `feat(admission): implement two-stage candidate admission and audit flow`
 

@@ -42,7 +42,7 @@ _MUTABLE_FIELDS = frozenset(
 )
 
 
-def _snapshot(memory: Memory) -> dict[str, Any]:
+def snapshot_memory(memory: Memory) -> dict[str, Any]:
     return {
         "id": str(memory.id),
         "tenant_id": str(memory.tenant_id),
@@ -183,7 +183,7 @@ class MemoryRepository:
                 tenant_id=memory.tenant_id,
                 memory_id=memory.id,
                 version_number=old_version,
-                snapshot=_snapshot(memory),
+                snapshot=snapshot_memory(memory),
                 change_reason=change_reason,
                 actor_id=actor.actor_id,
             )

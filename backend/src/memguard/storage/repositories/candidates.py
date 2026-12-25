@@ -60,7 +60,7 @@ class CandidateRepository:
                 raise AuthorizationError()
             if actor.role is ActorRole.ADMIN and not has_admin_access(context):
                 raise AuthorizationError()
-        elif context is not None or actor.role is not ActorRole.SYSTEM:
+        elif actor.role is not ActorRole.SYSTEM:
             raise AuthorizationError()
 
         statement = select(MemoryCandidate).where(MemoryCandidate.id == candidate_id)
