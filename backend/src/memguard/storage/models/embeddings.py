@@ -1,14 +1,19 @@
 """Embedding model registry (vector tables are added with the selected model)."""
 
 from datetime import datetime
+from uuid import UUID
 
+from pgvector.sqlalchemy import Vector
 from sqlalchemy import (
     Boolean,
     CheckConstraint,
     DateTime,
+    ForeignKeyConstraint,
     Index,
     Integer,
     String,
+    UniqueConstraint,
+    Uuid,
     func,
     text,
 )
@@ -49,6 +54,38 @@ class EmbeddingModel(Base):
         default=False,
         server_default=text("false"),
     )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+        server_default=func.now(),
+    )
+
+
+class MemoryEmbedding1536(Base):
+    """The locked first embedding space for M09 retrieval."""
+
+    __tablename__ = "memory_embeddings_1536"
+    __table_args__ = (
+        ForeignKeyConstraint(
+            ["tenant_id", "memory_id"],
+            ["memories.tenant_id", "memories.id"],
+            ondelete="RESTRICT",
+        ),
+        ForeignKeyConstraint(
+            ["model_key"],
+            ["embedding_models.model_key"],
+            ondelete="RESTRICT",
+        ),
+        UniqueConstraint("memory_id", "model_key", name="uq_memory_embeddings_1536_memory_model"),
+        UniqueConstraint("tenant_id", "id", name="uq_memory_embeddings_1536_tenant_id_id"),
+        Index("ix_memory_embeddings_1536_tenant_memory", "tenant_id", "memory_id"),
+    )
+
+    id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True)
+    tenant_id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), nullable=False)
+    memory_id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), nullable=False)
+    model_key: Mapped[str] = mapped_column(String(200), nullable=False)
+    embedding: Mapped[list[float]] = mapped_column(Vector(1536), nullable=False)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         nullable=False,

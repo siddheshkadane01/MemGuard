@@ -46,7 +46,7 @@
 | `M06` | Provider Contracts & First Provider Pair | `v0.2.0` | `M01`, `M05` | `[x]` | `main` |
 | `M07` | Pre-LLM Guardrails & Candidate Extraction | `v0.2.0` | `M06` | `[x]` | `main` |
 | `M08` | Initial Admission Engine | `v0.2.0` | `M05`, `M07` | `[x]` | `main` |
-| `M09` | Dimension-Typed Vector Store & Hybrid Search | `v0.2.0` | `M06`, `M08` | `[ ]` | — |
+| `M09` | Dimension-Typed Vector Store & Hybrid Search | `v0.2.0` | `M06`, `M08` | `[x]` | `main` |
 | `M10` | Core REST API (`/api/v1`) & Anti-Oracle Tests | `v0.2.0` | `M08`, `M09` | `[ ]` | — |
 | `M11` | LangGraph Adapter, Cross-Thread Demo & `smoke_v1` | `v0.2.0` | `M10` | `[ ]` | — |
 | `M12` | Adaptive Weighted Ranking & Dispositions | `v0.3.0` | `M11` | `[ ]` | — |
@@ -274,15 +274,15 @@ Status legend: `[ ]` Pending · `[~]` In progress · `[x]` Done · `[-]` Deferre
 - **Goal:** Store embeddings in a dedicated dimension-typed `pgvector` table with partial HNSW index, enforce hard access/validity filters, and support filtered vector + FTS retrieval.
 - **Depends on:** `M06`, `M08`
 - **Files:**
-  - `backend/migrations/versions/0002_memory_embeddings_<dim>.py`
+  - `backend/migrations/versions/0003_memory_embeddings_1536.py`
   - `backend/src/memguard/storage/repositories/embeddings.py`
   - `backend/src/memguard/memory/retrieval.py` (hard filters + vector cosine + `tsvector` + basic RRF fusion)
   - `backend/tests/integration/test_filtered_vector_recall.py`
 - **Tasks:**
-  - [ ] Create dimension-specific table (e.g., `memory_embeddings_1536`) with RLS, `UNIQUE(memory_id, model_key)`, and partial HNSW index.
-  - [ ] Enable `SET LOCAL hnsw.iterative_scan = relaxed_order` (on `pgvector` 0.8+) inside retrieval transactions.
-  - [ ] Enforce hard SQL filters: `tenant_id`, scope/owner/agent rules, `status = 'active'`, `valid_from`, `valid_until`, `expires_at`.
-  - [ ] Write skew test (e.g., 95% Tenant A / 5% Tenant B rows) verifying Tenant B still achieves expected Recall@k without under-fetching or cross-tenant bleed.
+  - [x] Create dimension-specific table (e.g., `memory_embeddings_1536`) with RLS, `UNIQUE(memory_id, model_key)`, and partial HNSW index.
+  - [x] Enable `SET LOCAL hnsw.iterative_scan = relaxed_order` (on `pgvector` 0.8+) inside retrieval transactions.
+  - [x] Enforce hard SQL filters: `tenant_id`, scope/owner/agent rules, `status = 'active'`, `valid_from`, `valid_until`, `expires_at`.
+  - [x] Write skew test (e.g., 95% Tenant A / 5% Tenant B rows) verifying Tenant B still achieves expected Recall@k without under-fetching or cross-tenant bleed.
 - **DoD:** Integration and skew-recall tests pass; expired/non-active rows never appear in search results.
 - **Suggested commit:** `feat(retrieval): add dimension-typed pgvector store and filtered hybrid search`
 

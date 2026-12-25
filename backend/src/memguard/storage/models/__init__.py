@@ -2,7 +2,7 @@
 
 from memguard.storage.base import Base
 from memguard.storage.models.audit import AuditEvent
-from memguard.storage.models.embeddings import EmbeddingModel
+from memguard.storage.models.embeddings import EmbeddingModel, MemoryEmbedding1536
 from memguard.storage.models.identity import Agent, ApiKey, Tenant, User
 from memguard.storage.models.memory import (
     Memory,
@@ -18,6 +18,7 @@ __all__ = [
     "AuditEvent",
     "Base",
     "EmbeddingModel",
+    "MemoryEmbedding1536",
     "Memory",
     "MemoryCandidate",
     "MemoryRelation",
