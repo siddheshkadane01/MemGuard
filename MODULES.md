@@ -43,7 +43,7 @@
 | `M03` | Async DB Engine, Dual Roles, RLS & Alembic | `v0.1.0` | `M02` | `[x]` | `main` (M03 commit) |
 | `M04` | Core Schema Migration & Seed Script | `v0.1.0` | `M03` | `[x]` | `7301e26` |
 | `M05` | Repositories, Auth Bootstrap & RLS Tests | `v0.1.0` | `M04` | `[x]` | `main` |
-| `M06` | Provider Contracts & First Provider Pair | `v0.2.0` | `M01`, `M05` | `[ ]` | — |
+| `M06` | Provider Contracts & First Provider Pair | `v0.2.0` | `M01`, `M05` | `[x]` | `main` |
 | `M07` | Pre-LLM Guardrails & Candidate Extraction | `v0.2.0` | `M06` | `[ ]` | — |
 | `M08` | Initial Admission Engine | `v0.2.0` | `M05`, `M07` | `[ ]` | — |
 | `M09` | Dimension-Typed Vector Store & Hybrid Search | `v0.2.0` | `M06`, `M08` | `[ ]` | — |
@@ -222,10 +222,10 @@ Status legend: `[ ]` Pending · `[~]` In progress · `[x]` Done · `[-]` Deferre
   - `backend/src/memguard/providers/factory.py`
   - `backend/tests/unit/test_provider_contracts.py`
 - **Tasks:**
-  - [ ] Implement structured Pydantic output parsing, timeouts, and retry/backoff for transient errors.
-  - [ ] Enforce returned vector dimension equals `spec.dimension`.
-  - [ ] Register the active `model_key` in `embedding_models`.
-  - [ ] Add unit tests with mocked responses (no live API key required in CI).
+  - [x] Implement structured Pydantic output parsing, timeouts, and retry/backoff for transient errors.
+  - [x] Enforce returned vector dimension equals `spec.dimension`.
+  - [x] Register the active `model_key` in `embedding_models` *(the existing idempotent seed registration is aligned with the provider factory spec)*.
+  - [x] Add unit tests with mocked responses (no live API key required in CI).
 - **Out of scope:** Second/third providers, fallback routing.
 - **DoD:** Unit tests pass in CI; optional live smoke command confirms valid structured JSON output and exact embedding vector length.
 - **Suggested commit:** `feat(providers): add typed llm/embedding protocols and initial provider`
