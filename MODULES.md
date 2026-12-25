@@ -44,7 +44,7 @@
 | `M04` | Core Schema Migration & Seed Script | `v0.1.0` | `M03` | `[x]` | `7301e26` |
 | `M05` | Repositories, Auth Bootstrap & RLS Tests | `v0.1.0` | `M04` | `[x]` | `main` |
 | `M06` | Provider Contracts & First Provider Pair | `v0.2.0` | `M01`, `M05` | `[x]` | `main` |
-| `M07` | Pre-LLM Guardrails & Candidate Extraction | `v0.2.0` | `M06` | `[ ]` | — |
+| `M07` | Pre-LLM Guardrails & Candidate Extraction | `v0.2.0` | `M06` | `[x]` | `main` |
 | `M08` | Initial Admission Engine | `v0.2.0` | `M05`, `M07` | `[ ]` | — |
 | `M09` | Dimension-Typed Vector Store & Hybrid Search | `v0.2.0` | `M06`, `M08` | `[ ]` | — |
 | `M10` | Core REST API (`/api/v1`) & Anti-Oracle Tests | `v0.2.0` | `M08`, `M09` | `[ ]` | — |
@@ -243,9 +243,9 @@ Status legend: `[ ]` Pending · `[~]` In progress · `[x]` Done · `[-]` Deferre
   - `backend/tests/security/test_pre_llm_canaries.py`
   - `backend/tests/unit/test_candidate_extraction.py`
 - **Tasks:**
-  - [ ] Implement deterministic pre-LLM scanner returning redacted text, flags, and block/pass decision.
-  - [ ] Verify canary secrets (e.g., synthetic API keys, OTPs) are **never** forwarded to the mocked `LLMProvider`.
-  - [ ] Implement `content_hash` normalization and structured candidate schema (`memory_type`, `volatility_class`, `subject_key`, `content`, `confidence`, `evidence_excerpt`).
+  - [x] Implement deterministic pre-LLM scanner returning redacted text, flags, and block/pass decision.
+  - [x] Verify canary secrets (e.g., synthetic API keys, OTPs) are **never** forwarded to the mocked `LLMProvider`.
+  - [x] Implement `content_hash` normalization and structured candidate schema (`memory_type`, `volatility_class`, `subject_key`, `content`, `confidence`, `evidence_excerpt`).
 - **Out of scope:** Enterprise NER/KMS redaction stack.
 - **DoD:** Canary & volatility tests prove blocked inputs never invoke the provider; extraction tests pass cleanly.
 - **Suggested commit:** `feat(guardrails): add pre-llm secret/pii/volatility checks and extraction`
