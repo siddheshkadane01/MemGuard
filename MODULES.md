@@ -48,7 +48,7 @@
 | `M08` | Initial Admission Engine | `v0.2.0` | `M05`, `M07` | `[x]` | `main` |
 | `M09` | Dimension-Typed Vector Store & Hybrid Search | `v0.2.0` | `M06`, `M08` | `[x]` | `main` |
 | `M10` | Core REST API (`/api/v1`) & Anti-Oracle Tests | `v0.2.0` | `M08`, `M09` | `[x]` | `main` |
-| `M11` | LangGraph Adapter, Cross-Thread Demo & `smoke_v1` | `v0.2.0` | `M10` | `[ ]` | — |
+| `M11` | LangGraph Adapter, Cross-Thread Demo & `smoke_v1` | `v0.2.0` | `M10` | `[x]` | `main` |
 | `M12` | Adaptive Weighted Ranking & Dispositions | `v0.3.0` | `M11` | `[ ]` | — |
 | `M13` | Conflict Detection, Review & Resolution APIs | `v0.3.0` | `M12` | `[ ]` | — |
 | `M14` | Access Policies, Expiry Worker & Erasure Propagation | `v0.3.0` | `M13` | `[ ]` | — |
@@ -317,10 +317,10 @@ Status legend: `[ ]` Pending · `[~]` In progress · `[x]` Done · `[-]` Deferre
   - `benchmarks/smoke_v1/README.md`
   - `backend/tests/integration/test_langgraph_cross_thread.py`
 - **Tasks:**
-  - [ ] Keep `tenant_id`, `user_id`, `agent_id` strictly inside `TrustedRuntimeContext` (never in persisted `MemGuardState`).
-  - [ ] Implement untrusted-data framing (`<memory_data>...</memory_data>`), bounded tool loop (`execute_tool -> agent_reasoning`), and async post-turn writeback.
-  - [ ] Build and run `benchmarks/smoke_v1/` saving timestamped JSON results (exact config, `model_key`, dataset hash).
-  - [ ] Verify import-boundary test still passes (`core` ↛ `langgraph`).
+  - [x] Keep `tenant_id`, `user_id`, `agent_id` strictly inside `TrustedRuntimeContext` (never in persisted `MemGuardState`).
+  - [x] Implement untrusted-data framing (`<memory_data>...</memory_data>`), bounded tool loop (`execute_tool -> agent_reasoning`), and async post-turn writeback.
+  - [x] Build and run `benchmarks/smoke_v1/` saving timestamped JSON results (exact config, `model_key`, dataset hash).
+  - [x] Verify import-boundary test still passes (`core` ↛ `langgraph`).
 - **DoD:** Cross-thread demo passes end to end; isolation test denies User B / Tenant B; `smoke_v1` baseline report committed. **Tag `v0.2.0-cross-thread-mvp`.**
 - **Suggested commit:** `feat(langgraph): add cross-thread adapter, demo, and smoke_v1 benchmark`
 
