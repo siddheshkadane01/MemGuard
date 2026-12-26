@@ -1,23 +1,44 @@
 """Candidate submission endpoint for the governed memory write path."""
 
 from typing import Annotated
+from uuid import UUID
 
 from fastapi import APIRouter, Header, status
+from sqlalchemy import select
 
 from memguard.api.dependencies import CurrentAuth, DbSession
 from memguard.api.schemas.memories import (
     AdmissionDecisionResponse,
     CandidateCreate,
     CandidateResponse,
+    CandidateReview,
     CandidateSubmissionResponse,
 )
-from memguard.core.exceptions import ConflictError
+from memguard.core.exceptions import ConflictError, NotFoundError
 from memguard.memory.admission import AdmissionEngine
 from memguard.memory.extraction import content_hash
 from memguard.storage.models import MemoryCandidate
+from memguard.storage.repositories.access import candidate_access_filter
 from memguard.storage.repositories.candidates import CandidateRepository
 
 router = APIRouter(prefix="/memories/candidates", tags=["candidates"])
+
+
+@router.get("", response_model=list[CandidateResponse])
+async def list_candidates(
+    session: DbSession,
+    context: CurrentAuth,
+) -> list[CandidateResponse]:
+    candidates = await session.scalars(
+        select(MemoryCandidate)
+        .where(
+            MemoryCandidate.tenant_id == context.tenant_id,
+            candidate_access_filter(context),
+        )
+        .order_by(MemoryCandidate.created_at.desc())
+        .limit(100)
+    )
+    return [CandidateResponse.model_validate(candidate) for candidate in candidates.all()]
 
 
 @router.post("", response_model=CandidateSubmissionResponse, status_code=status.HTTP_201_CREATED)
@@ -93,5 +114,50 @@ def _submission_from_existing(candidate: MemoryCandidate) -> CandidateSubmission
             reason="idempotent_replay",
             policy_version=candidate.policy_version or "stored",
             memory_id=candidate.admitted_memory_id,
+        ),
+    )
+
+
+@router.get("/{candidate_id}", response_model=CandidateResponse)
+async def get_candidate(
+    candidate_id: UUID,
+    session: DbSession,
+    context: CurrentAuth,
+) -> CandidateResponse:
+    candidate = await CandidateRepository(session).get(candidate_id, context=context)
+    if candidate is None:
+        raise NotFoundError()
+    return CandidateResponse.model_validate(candidate)
+
+
+@router.post("/{candidate_id}/review", response_model=CandidateSubmissionResponse)
+async def review_candidate(
+    candidate_id: UUID,
+    payload: CandidateReview,
+    session: DbSession,
+    context: CurrentAuth,
+) -> CandidateSubmissionResponse:
+    candidate = await CandidateRepository(session).get(candidate_id, context=context)
+    if candidate is None:
+        raise NotFoundError()
+    decision = await AdmissionEngine(session).review(
+        candidate_id,
+        context=context,
+        decision=payload.decision,
+        reason=payload.reason,
+        explicit_correction=payload.explicit_correction,
+        valid_until=payload.valid_until,
+        request_id=context.request_id,
+    )
+    await session.refresh(candidate)
+    return CandidateSubmissionResponse(
+        candidate=CandidateResponse.model_validate(candidate),
+        decision=AdmissionDecisionResponse(
+            candidate_id=decision.candidate_id,
+            status=decision.status.value,
+            score=decision.score,
+            reason=decision.reason,
+            policy_version=decision.policy_version,
+            memory_id=decision.memory_id,
         ),
     )

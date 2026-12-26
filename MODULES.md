@@ -50,7 +50,7 @@
 | `M10` | Core REST API (`/api/v1`) & Anti-Oracle Tests | `v0.2.0` | `M08`, `M09` | `[x]` | `main` |
 | `M11` | LangGraph Adapter, Cross-Thread Demo & `smoke_v1` | `v0.2.0` | `M10` | `[x]` | `main` |
 | `M12` | Adaptive Weighted Ranking & Dispositions | `v0.3.0` | `M11` | `[x]` | `main` |
-| `M13` | Conflict Detection, Review & Resolution APIs | `v0.3.0` | `M12` | `[ ]` | — |
+| `M13` | Conflict Detection, Review & Resolution APIs | `v0.3.0` | `M12` | `[x]` | `main` |
 | `M14` | Access Policies, Expiry Worker & Erasure Propagation | `v0.3.0` | `M13` | `[ ]` | — |
 | `M15` | Background Consolidation Worker (Celery + Lineage) | `v0.4.0` | `M14` | `[ ]` | — |
 | `M16` | Least-Privilege MCP Server & LangChain Adapter | `v0.4.0` | `M14` | `[ ]` | — |

@@ -10,6 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from memguard.core.context import AuthContext
 from memguard.core.exceptions import NotFoundError, ValidationError
+from memguard.governance.conflicts import detect_and_record_conflicts
 from memguard.guardrails.scanner import scan_text
 from memguard.memory.extraction import content_hash
 from memguard.memory.types import ActorRole, CandidateStatus, TransitionActor
@@ -20,6 +21,7 @@ from memguard.storage.models import (
     MemorySource,
     MemoryVersion,
 )
+from memguard.storage.repositories.access import has_admin_access
 from memguard.storage.repositories.candidates import CandidateRepository
 from memguard.storage.repositories.memories import snapshot_memory
 
@@ -184,6 +186,12 @@ class AdmissionEngine:
                 valid_until=valid_until,
                 content_digest=content_digest,
             )
+            await detect_and_record_conflicts(
+                self._session,
+                memory,
+                context=context,
+                request_id=request_id,
+            )
             return await self._route(
                 candidate,
                 target,
@@ -207,6 +215,84 @@ class AdmissionEngine:
             request_id=request_id,
             content_digest=content_digest,
         )
+
+    async def review(
+        self,
+        candidate_id: UUID,
+        *,
+        context: AuthContext,
+        decision: str,
+        reason: str,
+        explicit_correction: bool = False,
+        valid_until: datetime | None = None,
+        request_id: str | None = None,
+    ) -> AdmissionDecision:
+        """Apply an owner/admin decision to a needs-review candidate."""
+        candidate = await self._session.scalar(
+            select(MemoryCandidate)
+            .where(
+                MemoryCandidate.id == candidate_id,
+                MemoryCandidate.tenant_id == context.tenant_id,
+            )
+            .with_for_update()
+        )
+        if candidate is None:
+            raise NotFoundError()
+        if CandidateStatus(candidate.status) is not CandidateStatus.NEEDS_REVIEW:
+            raise ValidationError("Only candidates in needs_review can be reviewed.")
+        if not reason.strip():
+            raise ValidationError("Review reason must not be empty.")
+        review_actor = TransitionActor(
+            ActorRole.ADMIN if has_admin_access(context) else ActorRole.OWNER,
+            context.user_id,
+        )
+        if decision == "reject":
+            rejected_candidate = await CandidateRepository(self._session).transition(
+                candidate.id,
+                CandidateStatus.REJECTED,
+                review_actor,
+                context=context,
+                decision_reason=reason,
+                request_id=request_id,
+            )
+            return AdmissionDecision(
+                candidate_id=rejected_candidate.id,
+                status=CandidateStatus.REJECTED,
+                score=float(candidate.admission_score or 0),
+                reason=reason,
+                policy_version=candidate.policy_version or "admission-v1",
+                score_breakdown=dict(candidate.score_breakdown),
+            )
+        if decision != "admit":
+            raise ValidationError("Review decision must be admit or reject.")
+        content_digest = content_hash(candidate.content)
+        memory = await self._create_memory(
+            candidate,
+            score=float(candidate.admission_score or 0.5),
+            valid_until=valid_until,
+            content_digest=content_digest,
+        )
+        admission_decision = await self._route(
+            candidate,
+            CandidateStatus.ADMITTED,
+            score=float(candidate.admission_score or 0.5),
+            reason=reason,
+            breakdown=dict(candidate.score_breakdown),
+            context=context,
+            request_id=request_id,
+            content_digest=content_digest,
+            event_memory_id=memory.id,
+            admitted_memory_id=memory.id,
+            actor=review_actor,
+        )
+        await detect_and_record_conflicts(
+            self._session,
+            memory,
+            context=context,
+            explicit_correction=explicit_correction,
+            request_id=request_id,
+        )
+        return admission_decision
 
     def _score(
         self,
@@ -336,11 +422,13 @@ class AdmissionEngine:
         content_digest: str,
         event_memory_id: UUID | None = None,
         admitted_memory_id: UUID | None = None,
+        actor: TransitionActor | None = None,
     ) -> AdmissionDecision:
+        transition_actor = actor or TransitionActor(ActorRole.SYSTEM)
         transitioned = await CandidateRepository(self._session).transition(
             candidate.id,
             target,
-            TransitionActor(ActorRole.SYSTEM),
+            transition_actor,
             context=context,
             admitted_memory_id=admitted_memory_id,
             decision_reason=reason,

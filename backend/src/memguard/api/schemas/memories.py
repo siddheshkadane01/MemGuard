@@ -50,6 +50,8 @@ class CandidateResponse(BaseModel):
     admitted_memory_id: UUID | None
     created_at: datetime
     updated_at: datetime
+    reviewed_by: UUID | None = None
+    reviewed_at: datetime | None = None
 
 
 class AdmissionDecisionResponse(BaseModel):
@@ -64,6 +66,40 @@ class AdmissionDecisionResponse(BaseModel):
 class CandidateSubmissionResponse(BaseModel):
     candidate: CandidateResponse
     decision: AdmissionDecisionResponse
+
+
+class CandidateReview(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    decision: Literal["admit", "reject"]
+    reason: str = Field(min_length=1, max_length=500)
+    explicit_correction: bool = False
+    valid_until: datetime | None = None
+
+
+class ConflictResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: UUID
+    left_memory_id: UUID
+    right_memory_id: UUID
+    subject_key: str
+    status: str
+    confidence: float
+    detection_reason: str
+    authority_snapshot: dict[str, Any]
+    resolution: str | None
+    resolution_note: str | None
+    resolved_by: UUID | None
+    resolved_at: datetime | None
+    created_at: datetime
+
+
+class ConflictResolution(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    resolution: Literal["dismiss", "confirm", "defer"]
+    note: str | None = Field(default=None, max_length=500)
 
 
 class MemoryResponse(BaseModel):
