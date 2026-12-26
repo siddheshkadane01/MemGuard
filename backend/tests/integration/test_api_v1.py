@@ -213,11 +213,14 @@ async def test_api_v1_search_and_uniform_cross_tenant_not_found() -> None:
                 "query_text": search_token,
                 "query_vector": query_vector,
                 "top_k": 5,
+                "include_score_breakdown": True,
             },
         )
         assert search.status_code == 200
         assert search.json()[0]["memory"]["id"] == str(memory_id)
         assert search.json()[0]["text_rank"] is not None
+        assert search.json()[0]["disposition"] in {"apply", "confirm", "ignore", "escalate"}
+        assert "freshness" in search.json()[0]["score_breakdown"]
 
     app_two = _app(settings, _context(TENANT_TWO, USER_TWO, None))
     async with AsyncClient(transport=ASGITransport(app=app_two), base_url="http://test") as client:

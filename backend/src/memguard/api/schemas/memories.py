@@ -122,6 +122,7 @@ class SearchRequest(BaseModel):
     query_text: str | None = Field(default=None, max_length=2000)
     query_vector: list[float] | None = Field(default=None, min_length=1536, max_length=1536)
     top_k: int = Field(default=10, ge=1, le=50)
+    include_score_breakdown: bool = False
 
 
 class SearchResult(BaseModel):
@@ -131,6 +132,8 @@ class SearchResult(BaseModel):
     text_score: float
     vector_rank: int | None
     text_rank: int | None
+    disposition: str = "apply"
+    score_breakdown: dict[str, float] | None = None
 
 
 class HistoryResponse(BaseModel):

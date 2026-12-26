@@ -18,6 +18,7 @@ from memguard.api.schemas.memories import (
 from memguard.core.config import Settings
 from memguard.core.exceptions import NotFoundError, ValidationError
 from memguard.memory.extraction import content_hash
+from memguard.memory.ranking import rank_memories
 from memguard.memory.retrieval import search_memories
 from memguard.memory.types import ActorRole, TransitionActor
 from memguard.providers.factory import create_provider_pair
@@ -74,16 +75,19 @@ async def search_memory_route(
         query_text=payload.query_text,
         top_k=payload.top_k,
     )
+    ranked_results = rank_memories(results)
     return [
         SearchResult(
-            memory=MemoryResponse.model_validate(result.memory),
-            score=result.score,
-            vector_score=result.vector_score,
-            text_score=result.text_score,
-            vector_rank=result.vector_rank,
-            text_rank=result.text_rank,
+            memory=MemoryResponse.model_validate(ranked.result.memory),
+            score=ranked.score,
+            vector_score=ranked.result.vector_score,
+            text_score=ranked.result.text_score,
+            vector_rank=ranked.result.vector_rank,
+            text_rank=ranked.result.text_rank,
+            disposition=ranked.disposition,
+            score_breakdown=(ranked.score_breakdown if payload.include_score_breakdown else None),
         )
-        for result in results
+        for ranked in ranked_results
     ]
 
 
