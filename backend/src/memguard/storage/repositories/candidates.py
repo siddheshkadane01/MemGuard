@@ -41,6 +41,20 @@ class CandidateRepository:
             )
         )
 
+    async def get_by_idempotency_key(
+        self,
+        idempotency_key: str,
+        *,
+        context: AuthContext,
+    ) -> MemoryCandidate | None:
+        return await self._session.scalar(
+            select(MemoryCandidate).where(
+                MemoryCandidate.idempotency_key == idempotency_key,
+                MemoryCandidate.tenant_id == context.tenant_id,
+                candidate_access_filter(context),
+            )
+        )
+
     async def transition(
         self,
         candidate_id: UUID,

@@ -93,6 +93,29 @@ class MemoryRepository:
             )
         )
 
+    async def list_memories(
+        self,
+        *,
+        context: AuthContext,
+        limit: int = 100,
+        offset: int = 0,
+    ) -> list[Memory]:
+        if limit < 1 or limit > 100:
+            raise ValidationError("limit must be between 1 and 100.")
+        if offset < 0:
+            raise ValidationError("offset must not be negative.")
+        result = await self._session.scalars(
+            select(Memory)
+            .where(
+                Memory.tenant_id == context.tenant_id,
+                memory_access_filter(context),
+            )
+            .order_by(Memory.created_at.desc(), Memory.id.desc())
+            .limit(limit)
+            .offset(offset)
+        )
+        return list(result.all())
+
     async def update(
         self,
         memory_id: UUID,
@@ -178,11 +201,21 @@ class MemoryRepository:
             changes = {**changes, "status": target_status.value}
 
         old_version = memory.version
+        latest_snapshot_version = await self._session.scalar(
+            select(func.max(MemoryVersion.version_number)).where(
+                MemoryVersion.tenant_id == memory.tenant_id,
+                MemoryVersion.memory_id == memory.id,
+            )
+        )
+        snapshot_version = max(
+            old_version,
+            int(latest_snapshot_version or 0) + 1,
+        )
         self._session.add(
             MemoryVersion(
                 tenant_id=memory.tenant_id,
                 memory_id=memory.id,
-                version_number=old_version,
+                version_number=snapshot_version,
                 snapshot=snapshot_memory(memory),
                 change_reason=change_reason,
                 actor_id=actor.actor_id,

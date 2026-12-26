@@ -47,7 +47,7 @@
 | `M07` | Pre-LLM Guardrails & Candidate Extraction | `v0.2.0` | `M06` | `[x]` | `main` |
 | `M08` | Initial Admission Engine | `v0.2.0` | `M05`, `M07` | `[x]` | `main` |
 | `M09` | Dimension-Typed Vector Store & Hybrid Search | `v0.2.0` | `M06`, `M08` | `[x]` | `main` |
-| `M10` | Core REST API (`/api/v1`) & Anti-Oracle Tests | `v0.2.0` | `M08`, `M09` | `[ ]` | — |
+| `M10` | Core REST API (`/api/v1`) & Anti-Oracle Tests | `v0.2.0` | `M08`, `M09` | `[x]` | `main` |
 | `M11` | LangGraph Adapter, Cross-Thread Demo & `smoke_v1` | `v0.2.0` | `M10` | `[ ]` | — |
 | `M12` | Adaptive Weighted Ranking & Dispositions | `v0.3.0` | `M11` | `[ ]` | — |
 | `M13` | Conflict Detection, Review & Resolution APIs | `v0.3.0` | `M12` | `[ ]` | — |
@@ -297,10 +297,10 @@ Status legend: `[ ]` Pending · `[~]` In progress · `[x]` Done · `[-]` Deferre
   - `backend/tests/integration/test_api_v1.py`
   - `backend/tests/security/test_api_isolation.py`
 - **Tasks:**
-  - [ ] Implement `POST /memories/candidates` (with `Idempotency-Key`), `GET /memories`, `GET /memories/{id}`, `PATCH /memories/{id}` (`expected_version` → `409`), `DELETE /memories/{id}`, `POST /memories/search`, `GET /memories/{id}/history`, `POST /memories/{id}/confirm`, `POST /memories/{id}/flag`, `GET /audit/events`.
-  - [ ] Bound `top_k` (max 50), pagination `limit` (max 100), and payload sizes.
-  - [ ] Ignore/reject spoofed identity fields in request bodies.
-  - [ ] Prove uniform `404` response envelope for nonexistent UUID vs. another tenant's UUID.
+  - [x] Implement `POST /memories/candidates` (with `Idempotency-Key`), `GET /memories`, `GET /memories/{id}`, `PATCH /memories/{id}` (`expected_version` → `409`), `DELETE /memories/{id}`, `POST /memories/search`, `GET /memories/{id}/history`, `POST /memories/{id}/confirm`, `POST /memories/{id}/flag`, `GET /audit/events`.
+  - [x] Bound `top_k` (max 50), pagination `limit` (max 100), and payload sizes.
+  - [x] Ignore/reject spoofed identity fields in request bodies.
+  - [x] Prove uniform `404` response envelope for nonexistent UUID vs. another tenant's UUID.
 - **DoD:** Full API integration & security isolation test suite green; OpenAPI schema renders cleanly.
 - **Suggested commit:** `feat(api): expose v1 memory, candidate, search, and audit endpoints`
 
