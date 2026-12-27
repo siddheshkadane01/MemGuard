@@ -51,7 +51,7 @@
 | `M11` | LangGraph Adapter, Cross-Thread Demo & `smoke_v1` | `v0.2.0` | `M10` | `[x]` | `main` |
 | `M12` | Adaptive Weighted Ranking & Dispositions | `v0.3.0` | `M11` | `[x]` | `main` |
 | `M13` | Conflict Detection, Review & Resolution APIs | `v0.3.0` | `M12` | `[x]` | `main` |
-| `M14` | Access Policies, Expiry Worker & Erasure Propagation | `v0.3.0` | `M13` | `[ ]` | — |
+| `M14` | Access Policies, Expiry Worker & Erasure Propagation | `v0.3.0` | `M13` | `[x]` | `main` |
 | `M15` | Background Consolidation Worker (Celery + Lineage) | `v0.4.0` | `M14` | `[ ]` | — |
 | `M16` | Least-Privilege MCP Server & LangChain Adapter | `v0.4.0` | `M14` | `[ ]` | — |
 | `M17` | Full Benchmark Harness, Baselines & Ablations | `v0.5.0` | `M15` | `[ ]` | — |

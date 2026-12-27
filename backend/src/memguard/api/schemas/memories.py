@@ -102,6 +102,75 @@ class ConflictResolution(BaseModel):
     note: str | None = Field(default=None, max_length=500)
 
 
+class AccessPolicyCreate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    scope: Literal["user_private", "agent_private", "user_shared_agents", "tenant_shared"]
+    owner_id: UUID | None = None
+    agent_id: UUID | None = None
+    memory_type: MemoryType | None = None
+    allow_read: bool = True
+    allow_write: bool = False
+    expires_at: datetime | None = None
+    policy_version: str = Field(default="policy-v1", min_length=1, max_length=100)
+    policy_metadata: dict[str, Any] = Field(default_factory=dict)
+
+
+class AccessPolicyPatch(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    allow_read: bool | None = None
+    allow_write: bool | None = None
+    expires_at: datetime | None = None
+    policy_version: str | None = Field(default=None, min_length=1, max_length=100)
+    policy_metadata: dict[str, Any] | None = None
+
+
+class AccessPolicyResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: UUID
+    scope: str
+    owner_id: UUID | None
+    agent_id: UUID | None
+    memory_type: str | None
+    allow_read: bool
+    allow_write: bool
+    expires_at: datetime | None
+    policy_version: str
+    policy_metadata: dict[str, Any]
+    created_by: UUID
+    created_at: datetime
+    updated_at: datetime
+
+
+class ErasureRequestCreate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    subject_type: Literal["memory", "candidate", "content_hash"]
+    memory_id: UUID | None = None
+    candidate_id: UUID | None = None
+    content_hash: str | None = Field(default=None, min_length=64, max_length=64)
+    reason: str = Field(min_length=1, max_length=500)
+
+
+class ErasureRequestResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: UUID
+    subject_type: str
+    memory_id: UUID | None
+    candidate_id: UUID | None
+    content_hash: str | None
+    reason: str
+    status: str
+    result: dict[str, Any]
+    error_message: str | None
+    requested_by: UUID
+    completed_at: datetime | None
+    created_at: datetime
+
+
 class MemoryResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
