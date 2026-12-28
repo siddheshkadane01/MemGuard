@@ -12,6 +12,7 @@ from memguard.api.errors import register_exception_handlers
 from memguard.api.routes.audit import router as audit_router
 from memguard.api.routes.candidates import router as candidates_router
 from memguard.api.routes.conflicts import router as conflicts_router
+from memguard.api.routes.consolidation import router as consolidation_router
 from memguard.api.routes.erasure import router as erasure_router
 from memguard.api.routes.health import router as health_router
 from memguard.api.routes.memories import router as memories_router
@@ -65,6 +66,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(health_router, prefix="/api/v1")
     app.include_router(candidates_router, prefix="/api/v1")
     app.include_router(conflicts_router, prefix="/api/v1")
+    app.include_router(consolidation_router, prefix="/api/v1")
     app.include_router(policies_router, prefix="/api/v1")
     app.include_router(erasure_router, prefix="/api/v1")
     app.include_router(memories_router, prefix="/api/v1")

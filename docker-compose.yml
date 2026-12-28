@@ -78,5 +78,43 @@ services:
       retries: 6
       start_period: 10s
 
+  celery-worker:
+    profiles: ["app"]
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: memguard-celery-worker
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      MEMGUARD_ENV: ${MEMGUARD_ENV:-dev}
+      MEMGUARD_LOG_LEVEL: ${MEMGUARD_LOG_LEVEL:-INFO}
+      MEMGUARD_LOG_FORMAT: ${MEMGUARD_LOG_FORMAT:-json}
+      MEMGUARD_DATABASE_URL: postgresql+asyncpg://memguard_app:change-me-app@postgres:5432/${POSTGRES_DB:-memguard}
+      MEMGUARD_MIGRATION_DATABASE_URL: postgresql+asyncpg://memguard_owner:change-me-owner@postgres:5432/${POSTGRES_DB:-memguard}
+      MEMGUARD_REDIS_URL: redis://redis:6379/0
+      MEMGUARD_API_KEY_PEPPER: ${MEMGUARD_API_KEY_PEPPER:-dev-only-change-me-pepper}
+    command: ["/app/.venv/bin/celery", "-A", "memguard.consolidation.celery_app:celery_app", "worker", "--loglevel=INFO"]
+
+  celery-beat:
+    profiles: ["app"]
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: memguard-celery-beat
+    restart: unless-stopped
+    depends_on:
+      redis:
+        condition: service_healthy
+    environment:
+      MEMGUARD_ENV: ${MEMGUARD_ENV:-dev}
+      MEMGUARD_REDIS_URL: redis://redis:6379/0
+      MEMGUARD_API_KEY_PEPPER: ${MEMGUARD_API_KEY_PEPPER:-dev-only-change-me-pepper}
+    command: ["/app/.venv/bin/celery", "-A", "memguard.consolidation.celery_app:celery_app", "beat", "--loglevel=INFO"]
+
 volumes:
   memguard_pgdata:
