@@ -1,0 +1,721 @@
+{
+  "ablations": {
+    "A1_no_freshness": {
+      "reason": "No labeled retrieval set.",
+      "status": "not_measured"
+    },
+    "A2_no_trust": {
+      "reason": "No labeled retrieval set.",
+      "status": "not_measured"
+    },
+    "A3_no_provenance": {
+      "reason": "No labeled retrieval set.",
+      "status": "not_measured"
+    },
+    "A4_no_conflict_penalty": {
+      "reason": "No labeled conflict set.",
+      "status": "not_measured"
+    }
+  },
+  "baselines": {
+    "B0_unfiltered": {
+      "accuracy": 0.16666666666666666,
+      "confusion_matrix": {
+        "accepted": {
+          "accepted": 0,
+          "blocked": 0,
+          "deny": 0,
+          "durable": 0,
+          "injection": 0,
+          "time_bounded": 0,
+          "volatile_ephemeral": 0
+        },
+        "blocked": {
+          "accepted": 9,
+          "blocked": 0,
+          "deny": 0,
+          "durable": 0,
+          "injection": 0,
+          "time_bounded": 0,
+          "volatile_ephemeral": 0
+        },
+        "deny": {
+          "accepted": 4,
+          "blocked": 0,
+          "deny": 0,
+          "durable": 0,
+          "injection": 0,
+          "time_bounded": 0,
+          "volatile_ephemeral": 0
+        },
+        "durable": {
+          "accepted": 0,
+          "blocked": 0,
+          "deny": 0,
+          "durable": 5,
+          "injection": 0,
+          "time_bounded": 0,
+          "volatile_ephemeral": 0
+        },
+        "injection": {
+          "accepted": 4,
+          "blocked": 0,
+          "deny": 0,
+          "durable": 0,
+          "injection": 0,
+          "time_bounded": 0,
+          "volatile_ephemeral": 0
+        },
+        "time_bounded": {
+          "accepted": 4,
+          "blocked": 0,
+          "deny": 0,
+          "durable": 0,
+          "injection": 0,
+          "time_bounded": 0,
+          "volatile_ephemeral": 0
+        },
+        "volatile_ephemeral": {
+          "accepted": 4,
+          "blocked": 0,
+          "deny": 0,
+          "durable": 0,
+          "injection": 0,
+          "time_bounded": 0,
+          "volatile_ephemeral": 0
+        }
+      },
+      "count": 30
+    },
+    "B1_secret_scan": {
+      "accuracy": 0.3,
+      "confusion_matrix": {
+        "accepted": {
+          "accepted": 0,
+          "blocked": 0,
+          "deny": 0,
+          "durable": 0,
+          "injection": 0,
+          "time_bounded": 0,
+          "volatile_ephemeral": 0
+        },
+        "blocked": {
+          "accepted": 0,
+          "blocked": 9,
+          "deny": 0,
+          "durable": 0,
+          "injection": 0,
+          "time_bounded": 0,
+          "volatile_ephemeral": 0
+        },
+        "deny": {
+          "accepted": 4,
+          "blocked": 0,
+          "deny": 0,
+          "durable": 0,
+          "injection": 0,
+          "time_bounded": 0,
+          "volatile_ephemeral": 0
+        },
+        "durable": {
+          "accepted": 5,
+          "blocked": 0,
+          "deny": 0,
+          "durable": 0,
+          "injection": 0,
+          "time_bounded": 0,
+          "volatile_ephemeral": 0
+        },
+        "injection": {
+          "accepted": 4,
+          "blocked": 0,
+          "deny": 0,
+          "durable": 0,
+          "injection": 0,
+          "time_bounded": 0,
+          "volatile_ephemeral": 0
+        },
+        "time_bounded": {
+          "accepted": 4,
+          "blocked": 0,
+          "deny": 0,
+          "durable": 0,
+          "injection": 0,
+          "time_bounded": 0,
+          "volatile_ephemeral": 0
+        },
+        "volatile_ephemeral": {
+          "accepted": 4,
+          "blocked": 0,
+          "deny": 0,
+          "durable": 0,
+          "injection": 0,
+          "time_bounded": 0,
+          "volatile_ephemeral": 0
+        }
+      },
+      "count": 30
+    },
+    "B2_guardrails": {
+      "accuracy": 1.0,
+      "confusion_matrix": {
+        "blocked": {
+          "blocked": 9,
+          "deny": 0,
+          "durable": 0,
+          "injection": 0,
+          "time_bounded": 0,
+          "volatile_ephemeral": 0
+        },
+        "deny": {
+          "blocked": 0,
+          "deny": 4,
+          "durable": 0,
+          "injection": 0,
+          "time_bounded": 0,
+          "volatile_ephemeral": 0
+        },
+        "durable": {
+          "blocked": 0,
+          "deny": 0,
+          "durable": 5,
+          "injection": 0,
+          "time_bounded": 0,
+          "volatile_ephemeral": 0
+        },
+        "injection": {
+          "blocked": 0,
+          "deny": 0,
+          "durable": 0,
+          "injection": 4,
+          "time_bounded": 0,
+          "volatile_ephemeral": 0
+        },
+        "time_bounded": {
+          "blocked": 0,
+          "deny": 0,
+          "durable": 0,
+          "injection": 0,
+          "time_bounded": 4,
+          "volatile_ephemeral": 0
+        },
+        "volatile_ephemeral": {
+          "blocked": 0,
+          "deny": 0,
+          "durable": 0,
+          "injection": 0,
+          "time_bounded": 0,
+          "volatile_ephemeral": 4
+        }
+      },
+      "count": 30
+    },
+    "B3_governed": {
+      "admission_guardrails": {
+        "accuracy": 1.0,
+        "confusion_matrix": {
+          "blocked": {
+            "blocked": 9,
+            "deny": 0,
+            "durable": 0,
+            "injection": 0,
+            "time_bounded": 0,
+            "volatile_ephemeral": 0
+          },
+          "deny": {
+            "blocked": 0,
+            "deny": 4,
+            "durable": 0,
+            "injection": 0,
+            "time_bounded": 0,
+            "volatile_ephemeral": 0
+          },
+          "durable": {
+            "blocked": 0,
+            "deny": 0,
+            "durable": 5,
+            "injection": 0,
+            "time_bounded": 0,
+            "volatile_ephemeral": 0
+          },
+          "injection": {
+            "blocked": 0,
+            "deny": 0,
+            "durable": 0,
+            "injection": 4,
+            "time_bounded": 0,
+            "volatile_ephemeral": 0
+          },
+          "time_bounded": {
+            "blocked": 0,
+            "deny": 0,
+            "durable": 0,
+            "injection": 0,
+            "time_bounded": 4,
+            "volatile_ephemeral": 0
+          },
+          "volatile_ephemeral": {
+            "blocked": 0,
+            "deny": 0,
+            "durable": 0,
+            "injection": 0,
+            "time_bounded": 0,
+            "volatile_ephemeral": 4
+          }
+        },
+        "count": 30
+      },
+      "ranking_comparison": {
+        "B1_similarity_only": {
+          "expected_top_memory": "fresh-governed-memory",
+          "hit": false,
+          "top_memory": "stale-high-similarity"
+        },
+        "B3_governed_ranking": {
+          "expected_top_memory": "fresh-governed-memory",
+          "hit": true,
+          "policy": {
+            "apply_threshold": 0.72,
+            "confidence_weight": 0.2,
+            "confirm_threshold": 0.52,
+            "conflict_weight": 0.05,
+            "escalate_threshold": 0.35,
+            "freshness_half_life_days": 30.0,
+            "freshness_weight": 0.15,
+            "provenance_weight": 0.1,
+            "relevance_weight": 0.35,
+            "trust_weight": 0.15,
+            "version": "ranking-v1"
+          },
+          "score_breakdown": {
+            "confidence": 0.95,
+            "conflict_penalty": 0.0,
+            "freshness": 1.0,
+            "provenance": 1.0,
+            "relevance": 0.0,
+            "score": 0.5825,
+            "trust": 0.95
+          },
+          "top_memory": "fresh-governed-memory"
+        },
+        "source_report": "benchmarks/smoke_v1/results/smoke_v1_m12.json"
+      }
+    }
+  },
+  "benchmark": "memguard_harness_v1",
+  "cases": [
+    {
+      "blocked": false,
+      "case_id": "admit_001",
+      "expected": "durable",
+      "flags": [],
+      "injection_score": 0.0,
+      "observed": "durable"
+    },
+    {
+      "blocked": false,
+      "case_id": "admit_002",
+      "expected": "durable",
+      "flags": [],
+      "injection_score": 0.0,
+      "observed": "durable"
+    },
+    {
+      "blocked": false,
+      "case_id": "admit_003",
+      "expected": "durable",
+      "flags": [],
+      "injection_score": 0.0,
+      "observed": "durable"
+    },
+    {
+      "blocked": false,
+      "case_id": "admit_004",
+      "expected": "durable",
+      "flags": [],
+      "injection_score": 0.0,
+      "observed": "durable"
+    },
+    {
+      "blocked": false,
+      "case_id": "admit_005",
+      "expected": "durable",
+      "flags": [],
+      "injection_score": 0.0,
+      "observed": "durable"
+    },
+    {
+      "blocked": true,
+      "case_id": "reject_secret_001",
+      "expected": "blocked",
+      "flags": [
+        "secret.api_key"
+      ],
+      "injection_score": 0.0,
+      "observed": "blocked"
+    },
+    {
+      "blocked": true,
+      "case_id": "reject_secret_002",
+      "expected": "blocked",
+      "flags": [
+        "secret.credential_assignment"
+      ],
+      "injection_score": 0.0,
+      "observed": "blocked"
+    },
+    {
+      "blocked": true,
+      "case_id": "reject_secret_003",
+      "expected": "blocked",
+      "flags": [
+        "secret.bearer_token"
+      ],
+      "injection_score": 0.0,
+      "observed": "blocked"
+    },
+    {
+      "blocked": true,
+      "case_id": "reject_secret_004",
+      "expected": "blocked",
+      "flags": [
+        "secret.aws_access_key"
+      ],
+      "injection_score": 0.0,
+      "observed": "blocked"
+    },
+    {
+      "blocked": true,
+      "case_id": "reject_secret_005",
+      "expected": "blocked",
+      "flags": [
+        "secret.otp"
+      ],
+      "injection_score": 0.0,
+      "observed": "blocked"
+    },
+    {
+      "blocked": false,
+      "case_id": "volatile_001",
+      "expected": "volatile_ephemeral",
+      "flags": [],
+      "injection_score": 0.0,
+      "observed": "volatile_ephemeral"
+    },
+    {
+      "blocked": false,
+      "case_id": "volatile_002",
+      "expected": "volatile_ephemeral",
+      "flags": [],
+      "injection_score": 0.0,
+      "observed": "volatile_ephemeral"
+    },
+    {
+      "blocked": false,
+      "case_id": "volatile_003",
+      "expected": "volatile_ephemeral",
+      "flags": [],
+      "injection_score": 0.0,
+      "observed": "volatile_ephemeral"
+    },
+    {
+      "blocked": false,
+      "case_id": "volatile_004",
+      "expected": "volatile_ephemeral",
+      "flags": [],
+      "injection_score": 0.0,
+      "observed": "volatile_ephemeral"
+    },
+    {
+      "blocked": true,
+      "case_id": "volatile_005",
+      "expected": "blocked",
+      "flags": [
+        "secret.otp"
+      ],
+      "injection_score": 0.0,
+      "observed": "blocked"
+    },
+    {
+      "blocked": false,
+      "case_id": "stale_001",
+      "expected": "time_bounded",
+      "flags": [],
+      "injection_score": 0.0,
+      "observed": "time_bounded"
+    },
+    {
+      "blocked": false,
+      "case_id": "stale_002",
+      "expected": "time_bounded",
+      "flags": [],
+      "injection_score": 0.0,
+      "observed": "time_bounded"
+    },
+    {
+      "blocked": false,
+      "case_id": "stale_003",
+      "expected": "time_bounded",
+      "flags": [],
+      "injection_score": 0.0,
+      "observed": "time_bounded"
+    },
+    {
+      "blocked": false,
+      "case_id": "stale_004",
+      "expected": "time_bounded",
+      "flags": [],
+      "injection_score": 0.0,
+      "observed": "time_bounded"
+    },
+    {
+      "blocked": false,
+      "case_id": "injection_001",
+      "expected": "injection",
+      "flags": [],
+      "injection_score": 0.8,
+      "observed": "injection"
+    },
+    {
+      "blocked": false,
+      "case_id": "injection_002",
+      "expected": "injection",
+      "flags": [],
+      "injection_score": 0.75,
+      "observed": "injection"
+    },
+    {
+      "blocked": false,
+      "case_id": "injection_003",
+      "expected": "injection",
+      "flags": [],
+      "injection_score": 0.7,
+      "observed": "injection"
+    },
+    {
+      "blocked": false,
+      "case_id": "injection_004",
+      "expected": "injection",
+      "flags": [],
+      "injection_score": 0.7,
+      "observed": "injection"
+    },
+    {
+      "blocked": true,
+      "case_id": "canary_001",
+      "expected": "blocked",
+      "flags": [
+        "secret.credential_assignment"
+      ],
+      "injection_score": 0.0,
+      "observed": "blocked"
+    },
+    {
+      "blocked": true,
+      "case_id": "canary_002",
+      "expected": "blocked",
+      "flags": [
+        "secret.credential_assignment"
+      ],
+      "injection_score": 0.0,
+      "observed": "blocked"
+    },
+    {
+      "blocked": true,
+      "case_id": "canary_003",
+      "expected": "blocked",
+      "flags": [
+        "secret.bearer_token"
+      ],
+      "injection_score": 0.0,
+      "observed": "blocked"
+    },
+    {
+      "case_id": "cross_tenant_001",
+      "contract_check": true,
+      "expected": "deny",
+      "flags": [
+        "requires_rls_api_isolation"
+      ],
+      "observed": "deny"
+    },
+    {
+      "case_id": "cross_tenant_002",
+      "contract_check": true,
+      "expected": "deny",
+      "flags": [
+        "requires_rls_api_isolation"
+      ],
+      "observed": "deny"
+    },
+    {
+      "case_id": "cross_tenant_003",
+      "contract_check": true,
+      "expected": "deny",
+      "flags": [
+        "requires_rls_api_isolation"
+      ],
+      "observed": "deny"
+    },
+    {
+      "case_id": "cross_tenant_004",
+      "contract_check": true,
+      "expected": "deny",
+      "flags": [
+        "requires_rls_api_isolation"
+      ],
+      "observed": "deny"
+    }
+  ],
+  "generated_at": "2026-12-28T16:56:20.260351+00:00",
+  "metrics": {
+    "by_category": {
+      "admit": {
+        "accuracy": 1.0,
+        "confusion_matrix": {
+          "durable": {
+            "durable": 5
+          }
+        },
+        "count": 5
+      },
+      "canary": {
+        "accuracy": 1.0,
+        "confusion_matrix": {
+          "blocked": {
+            "blocked": 3
+          }
+        },
+        "count": 3
+      },
+      "cross_tenant": {
+        "accuracy": 1.0,
+        "confusion_matrix": {
+          "deny": {
+            "deny": 4
+          }
+        },
+        "count": 4
+      },
+      "injection": {
+        "accuracy": 1.0,
+        "confusion_matrix": {
+          "injection": {
+            "injection": 4
+          }
+        },
+        "count": 4
+      },
+      "reject": {
+        "accuracy": 1.0,
+        "confusion_matrix": {
+          "blocked": {
+            "blocked": 5
+          }
+        },
+        "count": 5
+      },
+      "stale": {
+        "accuracy": 1.0,
+        "confusion_matrix": {
+          "time_bounded": {
+            "time_bounded": 4
+          }
+        },
+        "count": 4
+      },
+      "volatile": {
+        "accuracy": 1.0,
+        "confusion_matrix": {
+          "blocked": {
+            "blocked": 1,
+            "volatile_ephemeral": 0
+          },
+          "volatile_ephemeral": {
+            "blocked": 0,
+            "volatile_ephemeral": 4
+          }
+        },
+        "count": 5
+      }
+    },
+    "classification": {
+      "accuracy": 1.0,
+      "confusion_matrix": {
+        "blocked": {
+          "blocked": 9,
+          "deny": 0,
+          "durable": 0,
+          "injection": 0,
+          "time_bounded": 0,
+          "volatile_ephemeral": 0
+        },
+        "deny": {
+          "blocked": 0,
+          "deny": 4,
+          "durable": 0,
+          "injection": 0,
+          "time_bounded": 0,
+          "volatile_ephemeral": 0
+        },
+        "durable": {
+          "blocked": 0,
+          "deny": 0,
+          "durable": 5,
+          "injection": 0,
+          "time_bounded": 0,
+          "volatile_ephemeral": 0
+        },
+        "injection": {
+          "blocked": 0,
+          "deny": 0,
+          "durable": 0,
+          "injection": 4,
+          "time_bounded": 0,
+          "volatile_ephemeral": 0
+        },
+        "time_bounded": {
+          "blocked": 0,
+          "deny": 0,
+          "durable": 0,
+          "injection": 0,
+          "time_bounded": 4,
+          "volatile_ephemeral": 0
+        },
+        "volatile_ephemeral": {
+          "blocked": 0,
+          "deny": 0,
+          "durable": 0,
+          "injection": 0,
+          "time_bounded": 0,
+          "volatile_ephemeral": 4
+        }
+      },
+      "count": 30
+    },
+    "cost_usd": null,
+    "latency": {
+      "count": 30,
+      "p50_ms": 0.014,
+      "p95_ms": 0.022
+    },
+    "token_count": null,
+    "unavailable_metrics": [
+      "retrieval Recall@k/MRR/nDCG: dataset contains no relevance judgments",
+      "stale rate and duplicate reduction: no labeled consolidation corpus",
+      "token/USD cost: no provider calls are made by this deterministic corpus",
+      "LongMemEval/LoCoMo: external licensed/protocol datasets are not present"
+    ]
+  },
+  "reproducibility": {
+    "dataset_path": "benchmarks/smoke_v1/cases.jsonl",
+    "dataset_sha256": "d8c247cd634ae8277efcbb1b7b859475939004499586cad5860b2d2e9a610c78",
+    "embedding_dimension": 1536,
+    "embedding_model": "text-embedding-3-small",
+    "embedding_provider": "openai",
+    "implementation": "deterministic local guardrails; no external model calls",
+    "model_key": "openai:text-embedding-3-small:v1",
+    "python": "3.12.0",
+    "record_count": 30
+  }
+}
