@@ -53,7 +53,7 @@
 | `M13` | Conflict Detection, Review & Resolution APIs | `v0.3.0` | `M12` | `[x]` | `main` |
 | `M14` | Access Policies, Expiry Worker & Erasure Propagation | `v0.3.0` | `M13` | `[x]` | `main` |
 | `M15` | Background Consolidation Worker (Celery + Lineage) | `v0.4.0` | `M14` | `[x]` | `main` |
-| `M16` | Least-Privilege MCP Server & LangChain Adapter | `v0.4.0` | `M14` | `[ ]` | — |
+| `M16` | Least-Privilege MCP Server & LangChain Adapter | `v0.4.0` | `M14` | `[x]` | `main` |
 | `M17` | Full Benchmark Harness, Baselines & Ablations | `v0.5.0` | `M15` | `[ ]` | — |
 | `M18` | React Management Dashboard | `v0.5.0` | `M14` | `[ ]` | — |
 | `M19` | Hardening Docs, Demo Assets & Release Packaging | `v0.5.0` | `M16`, `M17` | `[ ]` | — |
