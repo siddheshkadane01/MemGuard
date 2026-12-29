@@ -287,7 +287,7 @@ Local Docker Compose is the development topology. Production deployment is a sep
 | Providers | Typed interfaces; OpenAI first, with Gemini and local options |
 | Adapters | LangGraph, LangChain, MCP (optional) |
 | Tooling | uv, Ruff, mypy, pytest, GitHub Actions |
-| Planned dashboard | React, TypeScript, Tailwind CSS |
+| Dashboard | React, TypeScript, Vite |
 
 ## Research and Evaluation
 
@@ -312,9 +312,25 @@ cp .env.example .env
 uv sync --locked --dev
 docker compose up -d postgres redis
 docker compose --profile app up -d --build
+uv run alembic -c backend/alembic.ini upgrade head
+uv run python backend/scripts/seed_data.py
 ```
 
-The local Compose stack is for development, not production. Current health routes:
+The seed command prints the `demo-user-one` API key once. Save it securely; the plaintext cannot be recovered later. The local Compose stack is for development, not production.
+
+If seeding already happened and you no longer have that one-time value, issue a fresh owner key:
+
+```bash
+uv run python backend/scripts/create_api_key.py \
+  --tenant-id 00000000-0000-4000-8000-000000000001 \
+  --user-id 00000000-0000-4000-8000-000000000011 \
+  --scope memory:read \
+  --scope memory:write
+```
+
+The command prints the raw key once. Keep it private and do not commit it.
+
+Health routes:
 
 ```bash
 curl http://127.0.0.1:8000/api/v1/health/live
@@ -333,6 +349,34 @@ uv run pytest -m "not integration"
 
 Integration tests require PostgreSQL/pgvector and Redis from Compose.
 
+### Run the management dashboard
+
+```bash
+cd frontend
+pnpm install
+pnpm dev
+```
+
+Open `http://localhost:5173` and connect using the demo key from seeding. The frontend proxies `/api` to the local API at port 8000. See the [demo walkthrough](./docs/demo/walkthrough.md) for candidate, conflict, audit, and benchmark steps.
+
+### Reproduce local benchmark results
+
+```bash
+uv run python benchmarks/smoke_v1/run.py
+uv run python benchmarks/harness/runner.py
+```
+
+See [evaluation results](./docs/evaluation_results.md) for measured values and limitations. Retrieval relevance, consolidation, provider cost, and external LongMemEval/LoCoMo metrics are not claimed without labeled datasets.
+
+| Local smoke baseline | Accuracy | Cases |
+| :--- | ---: | ---: |
+| B0 unfiltered | 16.7% | 30 |
+| B1 secret scan | 30.0% | 30 |
+| B2 guardrails | 100.0% | 30 |
+| B3 governed guardrails | 100.0% | 30 |
+
+Dataset SHA-256: `d8c247cd634ae8277efcbb1b7b859475939004499586cad5860b2d2e9a610c78`. These results are from a small synthetic contract corpus and are not production-quality estimates.
+
 ## Roadmap
 
 The blueprint sequences work from identity, schema, RLS, and a cross-thread demo through admission, retrieval, conflict governance, erasure, consolidation, integrations, benchmarks, dashboard, and release hardening. The active modules, dependencies, and completion criteria are in [`MODULES.md`](./MODULES.md).
@@ -342,6 +386,10 @@ The blueprint sequences work from identity, schema, RLS, and a cross-thread demo
 - [Project blueprint](./MemGuard_Project_Context_and_Implementation_Blueprint.md)
 - [Implementation tracker](./MODULES.md)
 - [Architecture decisions](./docs/decisions/)
+- [Threat model](./docs/threat_model.md)
+- [Production hardening](./docs/production_hardening.md)
+- [Local demo walkthrough](./docs/demo/walkthrough.md)
+- [Evaluation results](./docs/evaluation_results.md)
 
 ## License
 

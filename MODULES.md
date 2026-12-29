@@ -55,8 +55,8 @@
 | `M15` | Background Consolidation Worker (Celery + Lineage) | `v0.4.0` | `M14` | `[x]` | `main` |
 | `M16` | Least-Privilege MCP Server & LangChain Adapter | `v0.4.0` | `M14` | `[x]` | `main` |
 | `M17` | Full Benchmark Harness, Baselines & Ablations | `v0.5.0` | `M15` | `[~]` | — |
-| `M18` | React Management Dashboard | `v0.5.0` | `M14` | `[~]` | — |
-| `M19` | Hardening Docs, Demo Assets & Release Packaging | `v0.5.0` | `M16`, `M17` | `[ ]` | — |
+| `M18` | React Management Dashboard | `v0.5.0` | `M14` | `[x]` | `9f8c0fe` |
+| `M19` | Hardening Docs, Demo Assets & Release Packaging | `v0.5.0` | `M16`, `M17` | `[~]` | — |
 
 Status legend: `[ ]` Pending · `[~]` In progress · `[x]` Done · `[-]` Deferred
 
@@ -414,6 +414,7 @@ Status legend: `[ ]` Pending · `[~]` In progress · `[x]` Done · `[-]` Deferre
   - `benchmarks/longmemeval/`, `benchmarks/locomo/`
   - `docs/evaluation_results.md`
 - **DoD:** Reproducible CLI run outputs measured metrics (Recall@k, MRR/nDCG, stale rate, leakage rate, poisoned acceptance, duplicate reduction, p50/p95 latency, token/USD cost) with exact dataset hashes, model versions, and policy weights. Zero fabricated numbers.
+- **Current boundary:** the committed `smoke_v1` corpus and harness produce reproducible local guardrail measurements. Retrieval/consolidation labels and licensed LongMemEval/LoCoMo subsets are not in the repository, so those metrics and A1–A4 ranking ablations remain explicitly unmeasured. See `docs/evaluation_results.md`.
 - **Suggested commit:** `feat(eval): add baseline/ablation harness and measured results`
 
 ---
@@ -432,6 +433,7 @@ Status legend: `[ ]` Pending · `[~]` In progress · `[x]` Done · `[-]` Deferre
 - **Depends on:** `M16`, `M17` *(and `M18` if built)*
 - **Files:** `README.md`, `docs/production_hardening.md`, `docs/threat_model.md`, `docs/demo/`
 - **DoD:** Fresh clone → `docker compose up` → migrations → seed → demo → `smoke_v1` succeeds using only README instructions. **Tag `v0.5.0-benchmarked`.**
+- **Current boundary:** hardening docs and a local walkthrough are in place; the fresh-boot path was validated with an isolated Compose project. A screen-recorded demo asset and the remaining M17 external/labeled benchmark inputs are still outstanding.
 - **Suggested commit:** `docs(release): finalize readme, hardening guide, and demo assets`
 
 ---
