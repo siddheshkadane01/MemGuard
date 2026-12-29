@@ -55,7 +55,7 @@
 | `M15` | Background Consolidation Worker (Celery + Lineage) | `v0.4.0` | `M14` | `[x]` | `main` |
 | `M16` | Least-Privilege MCP Server & LangChain Adapter | `v0.4.0` | `M14` | `[x]` | `main` |
 | `M17` | Full Benchmark Harness, Baselines & Ablations | `v0.5.0` | `M15` | `[~]` | — |
-| `M18` | React Management Dashboard | `v0.5.0` | `M14` | `[ ]` | — |
+| `M18` | React Management Dashboard | `v0.5.0` | `M14` | `[~]` | — |
 | `M19` | Hardening Docs, Demo Assets & Release Packaging | `v0.5.0` | `M16`, `M17` | `[ ]` | — |
 
 Status legend: `[ ]` Pending · `[~]` In progress · `[x]` Done · `[-]` Deferred
