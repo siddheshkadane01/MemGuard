@@ -10,10 +10,18 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-API-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![PostgreSQL 16+](https://img.shields.io/badge/PostgreSQL-16%2B-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
 [![pgvector](https://img.shields.io/badge/pgvector-0.8%2B-4169E1)](https://github.com/pgvector/pgvector)
+[![Redis](https://img.shields.io/badge/Redis-queue%20and%20cache-DC382D?logo=redis&logoColor=white)](https://redis.io/)
+[![Celery](https://img.shields.io/badge/Celery-workers-37814A?logo=celery&logoColor=white)](https://docs.celeryq.dev/)
+[![LangGraph](https://img.shields.io/badge/LangGraph-adapter-1C3C3C)](https://www.langchain.com/langgraph)
+[![LangChain](https://img.shields.io/badge/LangChain-adapter-1C3C3C?logo=langchain&logoColor=white)](https://www.langchain.com/)
+[![MCP](https://img.shields.io/badge/MCP-server-5946B2)](https://modelcontextprotocol.io/)
+[![React](https://img.shields.io/badge/React-dashboard-149ECA?logo=react&logoColor=white)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-frontend-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-frontend-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
 
 MemGuard is a governance and lifecycle layer for AI memory—not just a vector store. It is designed to help agents retain useful information while enforcing privacy, access control, freshness, provenance, and safe use.
 
-> **Project maturity:** The repository is under active development. This README describes the complete target product; implemented work is tracked in [`MODULES.md`](./MODULES.md).
+> **Project maturity:** The API, agent integrations, and management dashboard are implemented. Benchmark coverage and release polish are still in progress. See the [evaluation results](./docs/evaluation_results.md) and [local demo walkthrough](./docs/demo/walkthrough.md) for current behavior and limits.
 
 ## Why MemGuard
 
@@ -160,8 +168,8 @@ sequenceDiagram
     API->>API: Validate scope and request bounds
     API->>Embed: Embed screened query (if required)
     Embed-->>API: Query vector
-    API->>DB: BEGIN; set_config(tenant/user/agent, true)
-    DB->>DB: Apply RLS + tenant/scope/status/validity filters
+    API->>DB: Begin transaction and set tenant, user, agent context
+    DB->>DB: Apply row-level security and scope validity filters
     DB-->>API: Authorized vector / FTS candidates only
     API->>Rank: Add freshness, confidence, trust, context, conflict
     Rank-->>API: Ranked results + disposition
@@ -251,7 +259,7 @@ All tenant-scoped data is designed to carry `tenant_id`. Embeddings are stored i
 - **Workers:** planned idempotent jobs for writeback, expiry, revalidation, consolidation, embedding backfills, and erasure.
 - **Dashboard:** planned API-backed tools for review queues, conflicts, provenance, policies, jobs, and audit.
 
-The target API is rooted at `/api/v1`. See [`MODULES.md`](./MODULES.md) for what is currently available.
+The API is rooted at `/api/v1`. See the [project blueprint](./docs/MemGuard_Project_Context_and_Implementation_Blueprint.md) and [API walkthrough](./docs/demo/walkthrough.md) for architecture and usage.
 
 ### Runtime topology
 
@@ -379,12 +387,11 @@ Dataset SHA-256: `d8c247cd634ae8277efcbb1b7b859475939004499586cad5860b2d2e9a610c
 
 ## Roadmap
 
-The blueprint sequences work from identity, schema, RLS, and a cross-thread demo through admission, retrieval, conflict governance, erasure, consolidation, integrations, benchmarks, dashboard, and release hardening. The active modules, dependencies, and completion criteria are in [`MODULES.md`](./MODULES.md).
+The roadmap covers identity, schema, RLS, cross-thread memory, admission, retrieval, conflict governance, erasure, consolidation, integrations, benchmarking, the dashboard, and release hardening. Current benchmark coverage and remaining limitations are documented in [evaluation results](./docs/evaluation_results.md).
 
 ## Documentation
 
-- [Project blueprint](./MemGuard_Project_Context_and_Implementation_Blueprint.md)
-- [Implementation tracker](./MODULES.md)
+- [Project blueprint](./docs/MemGuard_Project_Context_and_Implementation_Blueprint.md)
 - [Architecture decisions](./docs/decisions/)
 - [Threat model](./docs/threat_model.md)
 - [Production hardening](./docs/production_hardening.md)
