@@ -25,6 +25,8 @@ type Audit = { id: string; event_type: string; created_at: string; actor_id: str
 type History = { id: string; version_number: number; snapshot: Record<string, unknown>; created_at: string; change_reason: string }
 type ApiError = { error?: { code?: string; message?: string } }
 
+const API_BASE_URL = (import.meta.env.VITE_MEMGUARD_API_BASE_URL ?? '').replace(/\/+$/, '')
+
 const pages: { name: Page; icon: typeof Activity }[] = [
   { name: 'Overview', icon: Layers3 }, { name: 'Memories', icon: Database },
   { name: 'Review queue', icon: FileClock }, { name: 'Conflicts', icon: CircleAlert },
@@ -33,7 +35,7 @@ const pages: { name: Page; icon: typeof Activity }[] = [
 ]
 
 async function request<T>(path: string, key: string, init: RequestInit = {}): Promise<T> {
-  const response = await fetch(`/api/v1${path}`, {
+  const response = await fetch(`${API_BASE_URL}/api/v1${path}`, {
     ...init,
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', ...init.headers },
   })
