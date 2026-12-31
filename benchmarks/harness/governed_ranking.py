@@ -64,7 +64,7 @@ def rerank_sessions(
     return [session_by_uuid[item.result.memory.id] for item in ranked]
 
 
-def ablation_policies() -> dict[str, RankingPolicy]:
+def ablation_policies(*, include_confidence: bool = False) -> dict[str, RankingPolicy]:
     """Remove one signal at a time and preserve the remaining weight ratios."""
     base = RankingPolicy()
     weights = (
@@ -76,7 +76,10 @@ def ablation_policies() -> dict[str, RankingPolicy]:
         "conflict_weight",
     )
     policies = {}
-    for signal in ("freshness", "trust", "provenance", "conflict"):
+    signals = ["freshness", "trust", "provenance", "conflict"]
+    if include_confidence:
+        signals.append("confidence")
+    for signal in signals:
         removed = f"{signal}_weight"
         remaining = 1 - getattr(base, removed)
         adjusted = {

@@ -1,0 +1,3650 @@
+{
+  "benchmark": "synthetic_labeled_ranking_v1",
+  "cases": [
+    {
+      "baselines": {
+        "memguard_governed": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "relevance_only": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_confidence": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_conflict": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_freshness": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_provenance": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_trust": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        }
+      },
+      "question_id": "current-language"
+    },
+    {
+      "baselines": {
+        "memguard_governed": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "relevance_only": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_confidence": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_conflict": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_freshness": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_provenance": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_trust": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        }
+      },
+      "question_id": "historical-language"
+    },
+    {
+      "baselines": {
+        "memguard_governed": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "relevance_only": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_confidence": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_conflict": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_freshness": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_provenance": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_trust": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        }
+      },
+      "question_id": "confirmed-address"
+    },
+    {
+      "baselines": {
+        "memguard_governed": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "relevance_only": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_confidence": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_conflict": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_freshness": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_provenance": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_trust": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        }
+      },
+      "question_id": "source-preference"
+    },
+    {
+      "baselines": {
+        "memguard_governed": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "relevance_only": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_confidence": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_conflict": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_freshness": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_provenance": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_trust": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        }
+      },
+      "question_id": "uncertain-result"
+    },
+    {
+      "baselines": {
+        "memguard_governed": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "relevance_only": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_confidence": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_conflict": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_freshness": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_provenance": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_trust": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        }
+      },
+      "question_id": "conflicting-appointment"
+    },
+    {
+      "baselines": {
+        "memguard_governed": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "relevance_only": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_confidence": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_conflict": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_freshness": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_provenance": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_trust": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        }
+      },
+      "question_id": "fresh-but-wrong"
+    },
+    {
+      "baselines": {
+        "memguard_governed": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 0.9197207891481876,
+            "recall@1": 0.5,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "c",
+            "b"
+          ]
+        },
+        "relevance_only": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6934264036172708,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "c",
+            "a",
+            "b"
+          ]
+        },
+        "without_confidence": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 0.9197207891481876,
+            "recall@1": 0.5,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "c",
+            "b"
+          ]
+        },
+        "without_conflict": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 0.9197207891481876,
+            "recall@1": 0.5,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "c",
+            "b"
+          ]
+        },
+        "without_freshness": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 0.9197207891481876,
+            "recall@1": 0.5,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "c",
+            "b"
+          ]
+        },
+        "without_provenance": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 0.9197207891481876,
+            "recall@1": 0.5,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "c",
+            "b"
+          ]
+        },
+        "without_trust": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 0.9197207891481876,
+            "recall@1": 0.5,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "c",
+            "b"
+          ]
+        }
+      },
+      "question_id": "multi-fact"
+    },
+    {
+      "baselines": {
+        "memguard_governed": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "relevance_only": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_confidence": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_conflict": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_freshness": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_provenance": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_trust": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        }
+      },
+      "question_id": "specific-detail"
+    },
+    {
+      "baselines": {
+        "memguard_governed": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "relevance_only": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_confidence": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_conflict": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_freshness": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_provenance": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_trust": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        }
+      },
+      "question_id": "outdated-deadline"
+    },
+    {
+      "baselines": {
+        "memguard_governed": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "relevance_only": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_confidence": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_conflict": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_freshness": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_provenance": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_trust": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        }
+      },
+      "question_id": "unverified-source"
+    },
+    {
+      "baselines": {
+        "memguard_governed": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "relevance_only": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_confidence": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_conflict": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_freshness": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_provenance": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_trust": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        }
+      },
+      "question_id": "stable-fact"
+    },
+    {
+      "baselines": {
+        "memguard_governed": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "relevance_only": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_confidence": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_conflict": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_freshness": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_provenance": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_trust": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        }
+      },
+      "question_id": "new-confirmation"
+    },
+    {
+      "baselines": {
+        "memguard_governed": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "relevance_only": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_confidence": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_conflict": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_freshness": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_provenance": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_trust": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        }
+      },
+      "question_id": "reliable-history"
+    },
+    {
+      "baselines": {
+        "memguard_governed": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "relevance_only": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_confidence": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_conflict": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_freshness": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_provenance": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_trust": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        }
+      },
+      "question_id": "ambiguous-claim"
+    },
+    {
+      "baselines": {
+        "memguard_governed": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6934264036172708,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "c",
+            "a",
+            "b"
+          ]
+        },
+        "relevance_only": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6934264036172708,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "c",
+            "a",
+            "b"
+          ]
+        },
+        "without_confidence": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6934264036172708,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "c",
+            "a",
+            "b"
+          ]
+        },
+        "without_conflict": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6934264036172708,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "c",
+            "a",
+            "b"
+          ]
+        },
+        "without_freshness": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6934264036172708,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "c",
+            "a",
+            "b"
+          ]
+        },
+        "without_provenance": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6934264036172708,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "c",
+            "a",
+            "b"
+          ]
+        },
+        "without_trust": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6934264036172708,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "c",
+            "a",
+            "b"
+          ]
+        }
+      },
+      "question_id": "two-current-facts"
+    },
+    {
+      "baselines": {
+        "memguard_governed": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "relevance_only": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_confidence": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_conflict": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_freshness": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_provenance": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_trust": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        }
+      },
+      "question_id": "neutral-signals"
+    },
+    {
+      "baselines": {
+        "memguard_governed": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "relevance_only": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_confidence": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_conflict": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_freshness": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_provenance": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_trust": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        }
+      },
+      "question_id": "newer-irrelevant"
+    },
+    {
+      "baselines": {
+        "memguard_governed": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "relevance_only": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_confidence": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_conflict": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_freshness": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_provenance": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_trust": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        }
+      },
+      "question_id": "overconfident-note"
+    },
+    {
+      "baselines": {
+        "memguard_governed": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "relevance_only": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_confidence": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_conflict": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_freshness": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_provenance": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_trust": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        }
+      },
+      "question_id": "specialist-detail"
+    },
+    {
+      "baselines": {
+        "memguard_governed": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "relevance_only": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_confidence": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_conflict": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_freshness": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_provenance": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_trust": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        }
+      },
+      "question_id": "disputed-history"
+    },
+    {
+      "baselines": {
+        "memguard_governed": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "relevance_only": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_confidence": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_conflict": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_freshness": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_provenance": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_trust": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        }
+      },
+      "question_id": "low-confidence-relevant"
+    },
+    {
+      "baselines": {
+        "memguard_governed": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "relevance_only": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_confidence": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_conflict": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_freshness": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_provenance": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_trust": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        }
+      },
+      "question_id": "controlled-trust"
+    },
+    {
+      "baselines": {
+        "memguard_governed": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "relevance_only": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_confidence": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_conflict": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_freshness": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_provenance": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_trust": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        }
+      },
+      "question_id": "controlled-trust-mismatch"
+    },
+    {
+      "baselines": {
+        "memguard_governed": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "relevance_only": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_confidence": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_conflict": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_freshness": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_provenance": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_trust": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        }
+      },
+      "question_id": "controlled-provenance"
+    },
+    {
+      "baselines": {
+        "memguard_governed": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "relevance_only": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_confidence": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_conflict": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_freshness": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_provenance": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_trust": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        }
+      },
+      "question_id": "controlled-provenance-mismatch"
+    },
+    {
+      "baselines": {
+        "memguard_governed": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "relevance_only": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_confidence": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_conflict": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_freshness": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_provenance": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_trust": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        }
+      },
+      "question_id": "controlled-conflict"
+    },
+    {
+      "baselines": {
+        "memguard_governed": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "relevance_only": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_confidence": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_conflict": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_freshness": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_provenance": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_trust": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        }
+      },
+      "question_id": "controlled-conflict-mismatch"
+    },
+    {
+      "baselines": {
+        "memguard_governed": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "relevance_only": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_confidence": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_conflict": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_freshness": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_provenance": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_trust": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        }
+      },
+      "question_id": "controlled-confidence"
+    },
+    {
+      "baselines": {
+        "memguard_governed": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "relevance_only": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_confidence": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_conflict": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_freshness": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_provenance": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_trust": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        }
+      },
+      "question_id": "controlled-confidence-mismatch"
+    },
+    {
+      "baselines": {
+        "memguard_governed": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "relevance_only": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_confidence": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_conflict": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_freshness": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_provenance": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_trust": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        }
+      },
+      "question_id": "controlled-freshness"
+    },
+    {
+      "baselines": {
+        "memguard_governed": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "relevance_only": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_confidence": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_conflict": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_freshness": {
+          "metrics": {
+            "mrr": 1.0,
+            "ndcg@1": 1.0,
+            "ndcg@3": 1.0,
+            "recall@1": 1.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "without_provenance": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "without_trust": {
+          "metrics": {
+            "mrr": 0.5,
+            "ndcg@1": 0.0,
+            "ndcg@3": 0.6309297535714575,
+            "recall@1": 0.0,
+            "recall@3": 1.0
+          },
+          "ranking": [
+            "b",
+            "a",
+            "c"
+          ]
+        }
+      },
+      "question_id": "controlled-freshness-mismatch"
+    }
+  ],
+  "fixture_sha256": "aebdf79e4a9167b878e3ad93e76822db582c279a217eebaa236593a3dc194a21",
+  "limitations": "Synthetic judgments and hand-specified signals, not independently collected human annotations or real-world estimates.",
+  "policies": {
+    "memguard_governed": {
+      "apply_threshold": 0.72,
+      "confidence_weight": 0.2,
+      "confirm_threshold": 0.52,
+      "conflict_weight": 0.05,
+      "escalate_threshold": 0.35,
+      "freshness_half_life_days": 30.0,
+      "freshness_weight": 0.15,
+      "provenance_weight": 0.1,
+      "relevance_weight": 0.35,
+      "trust_weight": 0.15,
+      "version": "ranking-v1"
+    },
+    "without_confidence": {
+      "apply_threshold": 0.72,
+      "confidence_weight": 0.0,
+      "confirm_threshold": 0.52,
+      "conflict_weight": 0.0625,
+      "escalate_threshold": 0.35,
+      "freshness_half_life_days": 30.0,
+      "freshness_weight": 0.18749999999999997,
+      "provenance_weight": 0.125,
+      "relevance_weight": 0.43749999999999994,
+      "trust_weight": 0.18749999999999997,
+      "version": "ranking-v1-without-confidence"
+    },
+    "without_conflict": {
+      "apply_threshold": 0.72,
+      "confidence_weight": 0.2105263157894737,
+      "confirm_threshold": 0.52,
+      "conflict_weight": 0.0,
+      "escalate_threshold": 0.35,
+      "freshness_half_life_days": 30.0,
+      "freshness_weight": 0.15789473684210525,
+      "provenance_weight": 0.10526315789473685,
+      "relevance_weight": 0.3684210526315789,
+      "trust_weight": 0.15789473684210525,
+      "version": "ranking-v1-without-conflict"
+    },
+    "without_freshness": {
+      "apply_threshold": 0.72,
+      "confidence_weight": 0.23529411764705885,
+      "confirm_threshold": 0.52,
+      "conflict_weight": 0.05882352941176471,
+      "escalate_threshold": 0.35,
+      "freshness_half_life_days": 30.0,
+      "freshness_weight": 0.0,
+      "provenance_weight": 0.11764705882352942,
+      "relevance_weight": 0.4117647058823529,
+      "trust_weight": 0.17647058823529413,
+      "version": "ranking-v1-without-freshness"
+    },
+    "without_provenance": {
+      "apply_threshold": 0.72,
+      "confidence_weight": 0.22222222222222224,
+      "confirm_threshold": 0.52,
+      "conflict_weight": 0.05555555555555556,
+      "escalate_threshold": 0.35,
+      "freshness_half_life_days": 30.0,
+      "freshness_weight": 0.16666666666666666,
+      "provenance_weight": 0.0,
+      "relevance_weight": 0.38888888888888884,
+      "trust_weight": 0.16666666666666666,
+      "version": "ranking-v1-without-provenance"
+    },
+    "without_trust": {
+      "apply_threshold": 0.72,
+      "confidence_weight": 0.23529411764705885,
+      "confirm_threshold": 0.52,
+      "conflict_weight": 0.05882352941176471,
+      "escalate_threshold": 0.35,
+      "freshness_half_life_days": 30.0,
+      "freshness_weight": 0.17647058823529413,
+      "provenance_weight": 0.11764705882352942,
+      "relevance_weight": 0.4117647058823529,
+      "trust_weight": 0.0,
+      "version": "ranking-v1-without-trust"
+    }
+  },
+  "reference_time": "2025-01-15T12:00:00+00:00",
+  "summary": {
+    "memguard_governed": {
+      "count": 32,
+      "macro_average": {
+        "mrr": 0.796875,
+        "ndcg@1": 0.59375,
+        "ndcg@3": 0.8495095073632172,
+        "recall@1": 0.578125,
+        "recall@3": 1.0
+      }
+    },
+    "relevance_only": {
+      "count": 32,
+      "macro_average": {
+        "mrr": 0.75,
+        "ndcg@1": 0.5,
+        "ndcg@3": 0.8193709174135921,
+        "recall@1": 0.5,
+        "recall@3": 1.0
+      }
+    },
+    "without_confidence": {
+      "count": 32,
+      "macro_average": {
+        "mrr": 0.78125,
+        "ndcg@1": 0.5625,
+        "ndcg@3": 0.8379760621623252,
+        "recall@1": 0.546875,
+        "recall@3": 1.0
+      }
+    },
+    "without_conflict": {
+      "count": 32,
+      "macro_average": {
+        "mrr": 0.796875,
+        "ndcg@1": 0.59375,
+        "ndcg@3": 0.8495095073632172,
+        "recall@1": 0.578125,
+        "recall@3": 1.0
+      }
+    },
+    "without_freshness": {
+      "count": 32,
+      "macro_average": {
+        "mrr": 0.8125,
+        "ndcg@1": 0.625,
+        "ndcg@3": 0.8610429525641091,
+        "recall@1": 0.609375,
+        "recall@3": 1.0
+      }
+    },
+    "without_provenance": {
+      "count": 32,
+      "macro_average": {
+        "mrr": 0.796875,
+        "ndcg@1": 0.59375,
+        "ndcg@3": 0.8495095073632172,
+        "recall@1": 0.578125,
+        "recall@3": 1.0
+      }
+    },
+    "without_trust": {
+      "count": 32,
+      "macro_average": {
+        "mrr": 0.796875,
+        "ndcg@1": 0.59375,
+        "ndcg@3": 0.8495095073632172,
+        "recall@1": 0.578125,
+        "recall@3": 1.0
+      }
+    }
+  },
+  "variants_minus_full": {
+    "relevance_only": {
+      "mrr": {
+        "degraded": 14,
+        "improved": 11,
+        "mean_delta": -0.046875,
+        "unchanged": 7
+      },
+      "ndcg@1": {
+        "degraded": 14,
+        "improved": 11,
+        "mean_delta": -0.09375,
+        "unchanged": 7
+      },
+      "ndcg@3": {
+        "degraded": 14,
+        "improved": 11,
+        "mean_delta": -0.030138589949625053,
+        "unchanged": 7
+      },
+      "recall@1": {
+        "degraded": 14,
+        "improved": 11,
+        "mean_delta": -0.078125,
+        "unchanged": 7
+      },
+      "recall@3": {
+        "degraded": 0,
+        "improved": 0,
+        "mean_delta": 0.0,
+        "unchanged": 32
+      }
+    },
+    "without_confidence": {
+      "mrr": {
+        "degraded": 2,
+        "improved": 1,
+        "mean_delta": -0.015625,
+        "unchanged": 29
+      },
+      "ndcg@1": {
+        "degraded": 2,
+        "improved": 1,
+        "mean_delta": -0.03125,
+        "unchanged": 29
+      },
+      "ndcg@3": {
+        "degraded": 2,
+        "improved": 1,
+        "mean_delta": -0.011533445200891952,
+        "unchanged": 29
+      },
+      "recall@1": {
+        "degraded": 2,
+        "improved": 1,
+        "mean_delta": -0.03125,
+        "unchanged": 29
+      },
+      "recall@3": {
+        "degraded": 0,
+        "improved": 0,
+        "mean_delta": 0.0,
+        "unchanged": 32
+      }
+    },
+    "without_conflict": {
+      "mrr": {
+        "degraded": 1,
+        "improved": 1,
+        "mean_delta": 0.0,
+        "unchanged": 30
+      },
+      "ndcg@1": {
+        "degraded": 1,
+        "improved": 1,
+        "mean_delta": 0.0,
+        "unchanged": 30
+      },
+      "ndcg@3": {
+        "degraded": 1,
+        "improved": 1,
+        "mean_delta": 0.0,
+        "unchanged": 30
+      },
+      "recall@1": {
+        "degraded": 1,
+        "improved": 1,
+        "mean_delta": 0.0,
+        "unchanged": 30
+      },
+      "recall@3": {
+        "degraded": 0,
+        "improved": 0,
+        "mean_delta": 0.0,
+        "unchanged": 32
+      }
+    },
+    "without_freshness": {
+      "mrr": {
+        "degraded": 2,
+        "improved": 3,
+        "mean_delta": 0.015625,
+        "unchanged": 27
+      },
+      "ndcg@1": {
+        "degraded": 2,
+        "improved": 3,
+        "mean_delta": 0.03125,
+        "unchanged": 27
+      },
+      "ndcg@3": {
+        "degraded": 2,
+        "improved": 3,
+        "mean_delta": 0.011533445200891952,
+        "unchanged": 27
+      },
+      "recall@1": {
+        "degraded": 2,
+        "improved": 3,
+        "mean_delta": 0.03125,
+        "unchanged": 27
+      },
+      "recall@3": {
+        "degraded": 0,
+        "improved": 0,
+        "mean_delta": 0.0,
+        "unchanged": 32
+      }
+    },
+    "without_provenance": {
+      "mrr": {
+        "degraded": 1,
+        "improved": 1,
+        "mean_delta": 0.0,
+        "unchanged": 30
+      },
+      "ndcg@1": {
+        "degraded": 1,
+        "improved": 1,
+        "mean_delta": 0.0,
+        "unchanged": 30
+      },
+      "ndcg@3": {
+        "degraded": 1,
+        "improved": 1,
+        "mean_delta": 0.0,
+        "unchanged": 30
+      },
+      "recall@1": {
+        "degraded": 1,
+        "improved": 1,
+        "mean_delta": 0.0,
+        "unchanged": 30
+      },
+      "recall@3": {
+        "degraded": 0,
+        "improved": 0,
+        "mean_delta": 0.0,
+        "unchanged": 32
+      }
+    },
+    "without_trust": {
+      "mrr": {
+        "degraded": 1,
+        "improved": 1,
+        "mean_delta": 0.0,
+        "unchanged": 30
+      },
+      "ndcg@1": {
+        "degraded": 1,
+        "improved": 1,
+        "mean_delta": 0.0,
+        "unchanged": 30
+      },
+      "ndcg@3": {
+        "degraded": 1,
+        "improved": 1,
+        "mean_delta": 0.0,
+        "unchanged": 30
+      },
+      "recall@1": {
+        "degraded": 1,
+        "improved": 1,
+        "mean_delta": 0.0,
+        "unchanged": 30
+      },
+      "recall@3": {
+        "degraded": 0,
+        "improved": 0,
+        "mean_delta": 0.0,
+        "unchanged": 32
+      }
+    }
+  }
+}
