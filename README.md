@@ -367,23 +367,21 @@ pnpm dev
 
 Open `http://localhost:5173` and connect using the demo key from seeding. The frontend proxies `/api` to the local API at port 8000. See the [demo walkthrough](./docs/demo/walkthrough.md) for candidate, conflict, audit, and benchmark steps.
 
-### Reproduce local benchmark results
+### Selected benchmark results
 
-```bash
-uv run python benchmarks/smoke_v1/run.py
-uv run python benchmarks/harness/runner.py
-```
+| Evaluation | Metric | Baseline | MemGuard |
+| :--- | :--- | ---: | ---: |
+| LongMemEval-S, 470 questions | Recall@5 | 91.36% BM25 | 91.58% |
+| LongMemEval-S, 470 questions | MRR | 0.9093 BM25 | 0.9104 |
+| Synthetic ranking, 32 scenarios | MRR | 0.7500 relevance only | 0.7969 |
+| Synthetic ranking, 32 scenarios | Recall@1 | 50.00% relevance only | 57.81% |
 
-See [evaluation results](./docs/evaluation_results.md) for measured values and limitations. Retrieval relevance, consolidation, provider cost, and external LongMemEval/LoCoMo metrics are not claimed without labeled datasets.
-
-| Local smoke baseline | Accuracy | Cases |
-| :--- | ---: | ---: |
-| B0 unfiltered | 16.7% | 30 |
-| B1 secret scan | 30.0% | 30 |
-| B2 guardrails | 100.0% | 30 |
-| B3 governed guardrails | 100.0% | 30 |
-
-Dataset SHA-256: `d8c247cd634ae8277efcbb1b7b859475939004499586cad5860b2d2e9a610c78`. These results are from a small synthetic contract corpus and are not production-quality estimates.
+The LongMemEval-S gains are small and use fixed values for signals without
+dataset labels. The synthetic results use authored scenarios and do not
+establish real-world quality. These are selected positive comparisons. See the
+[full evaluation results](./docs/evaluation_results.md) for all comparisons,
+including regressions, and the [benchmark guide](./benchmarks/README.md) for
+reproduction commands and dataset terms.
 
 ## Roadmap
 
