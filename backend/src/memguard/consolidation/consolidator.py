@@ -8,6 +8,7 @@ from uuid import UUID, uuid4
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from memguard.consolidation.content import consolidated_content
 from memguard.core.context import AuthContext
 from memguard.core.exceptions import ConflictError, NotFoundError, ValidationError
 from memguard.memory.extraction import content_hash
@@ -82,9 +83,7 @@ async def consolidate_memories(
     session.add(job)
     await session.flush()
 
-    content = "\n".join(f"- {memory.content}" for memory in sources)
-    if len(content) > 8000:
-        content = content[:7997] + "..."
+    content = consolidated_content([memory.content for memory in sources])
     consolidated = Memory(
         id=uuid4(),
         tenant_id=context.tenant_id,

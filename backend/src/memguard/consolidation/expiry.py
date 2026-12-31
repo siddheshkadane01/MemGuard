@@ -5,6 +5,7 @@ from datetime import UTC, datetime, timedelta
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from memguard.consolidation.expiry_rules import expired_memory_filter
 from memguard.core.context import AuthContext
 from memguard.memory.types import ActorRole, CandidateStatus, TransitionActor
 from memguard.storage.models import Memory, MemoryCandidate
@@ -26,9 +27,7 @@ async def run_expiry_sweep(
                 select(Memory)
                 .where(
                     Memory.tenant_id == context.tenant_id,
-                    Memory.status == "active",
-                    Memory.expires_at.is_not(None),
-                    Memory.expires_at <= current,
+                    expired_memory_filter(current),
                 )
                 .with_for_update()
             )
