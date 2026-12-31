@@ -2,6 +2,7 @@
 
 from functools import lru_cache
 from typing import Literal
+from urllib.parse import urlsplit
 
 from pydantic import Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -34,6 +35,9 @@ class Settings(BaseSettings):
 
     # Redis (broker & short-lived cache only)
     redis_url: str | None = None
+
+    # Cross-origin browser access is opt-in. Same-origin deployments need no CORS list.
+    cors_allowed_origins: list[str] = Field(default_factory=list)
 
     # Auth bootstrap (hashed API keys — implemented in M05)
     api_key_pepper: SecretStr | None = None
@@ -73,6 +77,26 @@ class Settings(BaseSettings):
             raise ValueError(
                 "MEMGUARD_API_KEY_PEPPER must be at least 32 characters in staging/prod."
             )
+
+        for origin in self.cors_allowed_origins:
+            parsed = urlsplit(origin)
+            if (
+                origin == "*"
+                or parsed.scheme not in {"https", "http"}
+                or not parsed.netloc
+                or not parsed.hostname
+                or parsed.path not in {"", "/"}
+                or parsed.query
+                or parsed.fragment
+                or parsed.username
+                or parsed.password
+                or (self.env == "prod" and parsed.scheme != "https")
+            ):
+                raise ValueError(
+                    "MEMGUARD_CORS_ALLOWED_ORIGINS must contain explicit browser origins, "
+                    "for example https://dashboard.example.com; wildcards are not allowed, "
+                    "and production origins must use HTTPS."
+                )
 
         return self
 
