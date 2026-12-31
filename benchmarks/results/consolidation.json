@@ -1,0 +1,233 @@
+{
+  "benchmark": "synthetic_consolidation_v1",
+  "duplicates": {
+    "consolidation_text": {
+      "all_facts_preserved": true,
+      "duplicate_reduction": 0.0,
+      "groups": [
+        {
+          "facts_preserved": true,
+          "id": "language",
+          "input_duplicates": 2,
+          "output_duplicates": 2
+        },
+        {
+          "facts_preserved": true,
+          "id": "timezone",
+          "input_duplicates": 1,
+          "output_duplicates": 1
+        },
+        {
+          "facts_preserved": true,
+          "id": "delivery",
+          "input_duplicates": 1,
+          "output_duplicates": 1
+        },
+        {
+          "facts_preserved": true,
+          "id": "meeting",
+          "input_duplicates": 2,
+          "output_duplicates": 2
+        },
+        {
+          "facts_preserved": true,
+          "id": "preferences",
+          "input_duplicates": 1,
+          "output_duplicates": 1
+        },
+        {
+          "facts_preserved": true,
+          "id": "project",
+          "input_duplicates": 1,
+          "output_duplicates": 1
+        },
+        {
+          "facts_preserved": true,
+          "id": "format",
+          "input_duplicates": 1,
+          "output_duplicates": 1
+        },
+        {
+          "facts_preserved": true,
+          "id": "contact",
+          "input_duplicates": 0,
+          "output_duplicates": 0
+        }
+      ],
+      "input_duplicate_entries": 9,
+      "output_duplicate_entries": 9
+    },
+    "exact_hash_pair_detection": {
+      "f1": 0.7058823529411765,
+      "fn": 5,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 0.5454545454545454,
+      "tn": 19,
+      "tp": 6
+    },
+    "literal_equality_baseline": {
+      "f1": 0.625,
+      "fn": 6,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 0.45454545454545453,
+      "tn": 19,
+      "tp": 5
+    }
+  },
+  "expiry": {
+    "cases": [
+      {
+        "expected": true,
+        "id": "past-active",
+        "selected": true
+      },
+      {
+        "expected": true,
+        "id": "boundary",
+        "selected": true
+      },
+      {
+        "expected": true,
+        "id": "past-minute",
+        "selected": true
+      },
+      {
+        "expected": true,
+        "id": "past-year",
+        "selected": true
+      },
+      {
+        "expected": false,
+        "id": "future-minute",
+        "selected": false
+      },
+      {
+        "expected": false,
+        "id": "future",
+        "selected": false
+      },
+      {
+        "expected": false,
+        "id": "unbounded",
+        "selected": false
+      },
+      {
+        "expected": false,
+        "id": "archived",
+        "selected": false
+      },
+      {
+        "expected": false,
+        "id": "superseded",
+        "selected": false
+      },
+      {
+        "expected": false,
+        "id": "already-expired",
+        "selected": false
+      },
+      {
+        "expected": false,
+        "id": "flagged",
+        "selected": false
+      },
+      {
+        "expected": false,
+        "id": "deleted",
+        "selected": false
+      }
+    ],
+    "no_expiry_baseline": {
+      "f1": 0.0,
+      "fn": 4,
+      "fp": 0,
+      "precision": null,
+      "recall": 0.0,
+      "tn": 8,
+      "tp": 0
+    },
+    "remaining_labeled_expired": 0,
+    "selection": {
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tn": 8,
+      "tp": 4
+    }
+  },
+  "fixture_sha256": "aed0e8ed4244a50b9d8f27f9fde280f90df1f2b0901b2a192de3095f329276f9",
+  "scope": "Shared expiry SQL predicate on SQLite, content hash and text construction. No database lifecycle transitions.",
+  "staleness": {
+    "active_after_simulated_expiry": 7,
+    "active_before": 9,
+    "active_stale_after_simulated_expiry": 3,
+    "active_stale_before": 5,
+    "cases": [
+      {
+        "expected": true,
+        "id": "expired-plan",
+        "selected": true
+      },
+      {
+        "expected": true,
+        "id": "expired-appointment",
+        "selected": true
+      },
+      {
+        "expected": true,
+        "id": "replaced-language-no-expiry",
+        "selected": false
+      },
+      {
+        "expected": true,
+        "id": "replaced-address-no-expiry",
+        "selected": false
+      },
+      {
+        "expected": true,
+        "id": "revised-deadline-no-expiry",
+        "selected": false
+      },
+      {
+        "expected": false,
+        "id": "current-language",
+        "selected": false
+      },
+      {
+        "expected": false,
+        "id": "current-plan",
+        "selected": false
+      },
+      {
+        "expected": false,
+        "id": "stable-timezone",
+        "selected": false
+      },
+      {
+        "expected": false,
+        "id": "current-address",
+        "selected": false
+      },
+      {
+        "expected": false,
+        "id": "old-archived",
+        "selected": false
+      }
+    ],
+    "selection_against_stale_labels": {
+      "f1": 0.5714285714285714,
+      "fn": 3,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 0.4,
+      "tn": 5,
+      "tp": 2
+    },
+    "stale_rate_after": 0.42857142857142855,
+    "stale_rate_before": 0.5555555555555556
+  }
+}

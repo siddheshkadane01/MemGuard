@@ -1,0 +1,73 @@
+{
+  "reference_time": "2025-01-15T12:00:00+00:00",
+  "expiry_cases": [
+    {"id": "past-active", "status": "active", "expires_at": "2025-01-14T12:00:00+00:00", "expired": true},
+    {"id": "boundary", "status": "active", "expires_at": "2025-01-15T12:00:00+00:00", "expired": true},
+    {"id": "past-minute", "status": "active", "expires_at": "2025-01-15T11:59:00+00:00", "expired": true},
+    {"id": "past-year", "status": "active", "expires_at": "2024-01-01T00:00:00+00:00", "expired": true},
+    {"id": "future-minute", "status": "active", "expires_at": "2025-01-15T12:01:00+00:00", "expired": false},
+    {"id": "future", "status": "active", "expires_at": "2025-02-01T00:00:00+00:00", "expired": false},
+    {"id": "unbounded", "status": "active", "expires_at": null, "expired": false},
+    {"id": "archived", "status": "archived", "expires_at": "2025-01-01T00:00:00+00:00", "expired": false},
+    {"id": "superseded", "status": "superseded", "expires_at": "2025-01-01T00:00:00+00:00", "expired": false},
+    {"id": "already-expired", "status": "expired", "expires_at": "2025-01-01T00:00:00+00:00", "expired": false},
+    {"id": "flagged", "status": "flagged", "expires_at": "2025-01-01T00:00:00+00:00", "expired": false},
+    {"id": "deleted", "status": "deleted", "expires_at": null, "expired": false}
+  ],
+  "stale_cases": [
+    {"id":"expired-plan", "status":"active", "expires_at":"2025-01-14T12:00:00+00:00", "stale":true},
+    {"id":"expired-appointment", "status":"active", "expires_at":"2025-01-15T12:00:00+00:00", "stale":true},
+    {"id":"replaced-language-no-expiry", "status":"active", "expires_at":null, "stale":true},
+    {"id":"replaced-address-no-expiry", "status":"active", "expires_at":null, "stale":true},
+    {"id":"revised-deadline-no-expiry", "status":"active", "expires_at":null, "stale":true},
+    {"id":"current-language", "status":"active", "expires_at":null, "stale":false},
+    {"id":"current-plan", "status":"active", "expires_at":"2025-02-01T12:00:00+00:00", "stale":false},
+    {"id":"stable-timezone", "status":"active", "expires_at":null, "stale":false},
+    {"id":"current-address", "status":"active", "expires_at":null, "stale":false},
+    {"id":"old-archived", "status":"archived", "expires_at":null, "stale":false}
+  ],
+  "duplicate_groups": [
+    {"id": "language", "items": [
+      {"id": "a", "fact": "language-es", "text": "Preferred language is Spanish."},
+      {"id": "b", "fact": "language-es", "text": "Preferred language is Spanish."},
+      {"id": "c", "fact": "language-es", "text": "The user prefers Spanish."},
+      {"id": "d", "fact": "language-fr", "text": "Preferred language is French."}
+    ]},
+    {"id": "timezone", "items": [
+      {"id": "a", "fact": "tz-utc", "text": "Timezone is UTC."},
+      {"id": "b", "fact": "tz-utc", "text": "  Timezone is UTC.  "},
+      {"id": "c", "fact": "tz-est", "text": "Timezone is EST."}
+    ]},
+    {"id": "delivery", "items": [
+      {"id": "a", "fact": "email", "text": "Send receipts by email."},
+      {"id": "b", "fact": "email", "text": "Email the receipts."},
+      {"id": "c", "fact": "sms", "text": "Send delivery updates by SMS."}
+    ]},
+    {"id": "meeting", "items": [
+      {"id": "a", "fact": "monday", "text": "The meeting is on Monday."},
+      {"id": "b", "fact": "monday", "text": "The meeting is on Monday."},
+      {"id": "c", "fact": "monday", "text": "The meeting is on Monday."}
+    ]},
+    {"id": "preferences", "items": [
+      {"id": "a", "fact": "tea", "text": "Prefers tea without sugar."},
+      {"id": "b", "fact": "coffee", "text": "Prefers coffee without sugar."},
+      {"id": "c", "fact": "tea", "text": "Likes unsweetened tea."}
+    ]},
+    {"id": "project", "items": [
+      {"id": "a", "fact": "deadline", "text": "Project deadline is June 3."},
+      {"id": "b", "fact": "deadline", "text": "Project deadline is June 3."},
+      {"id": "c", "fact": "owner", "text": "Project owner is Morgan."},
+      {"id": "d", "fact": "budget", "text": "Project budget is 5000."}
+    ]},
+    {"id": "format", "items": [
+      {"id": "a", "fact": "pdf", "text": "Export reports as PDF."},
+      {"id": "b", "fact": "csv", "text": "Export data as CSV."},
+      {"id": "c", "fact": "pdf", "text": "Reports should be exported as PDF."}
+    ]},
+    {"id": "contact", "items": [
+      {"id": "a", "fact": "email", "text": "Contact via email."},
+      {"id": "b", "fact": "phone", "text": "Contact via phone."},
+      {"id": "c", "fact": "chat", "text": "Contact via chat."}
+    ]}
+  ]
+}
