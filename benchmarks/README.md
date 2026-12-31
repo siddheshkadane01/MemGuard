@@ -91,3 +91,46 @@ Because trust, provenance, and conflict inputs are constant in this dataset
 adapter, their removals cannot establish how those signals behave when they
 vary across memories. A labeled dataset with independent signal values is
 needed for that comparison.
+
+## Consolidation and labeled ranking
+
+Run the synthetic lifecycle and ranking evaluations with the workspace environment:
+
+```sh
+uv run python benchmarks/harness/consolidation_eval.py
+uv run python benchmarks/harness/labeled_ranking_eval.py
+```
+
+The consolidation fixture labels expiry decisions and equivalent facts. The
+runner evaluates the shared expiry SQL predicate on an in-memory SQLite table,
+the production content hash, and the consolidated text builder. It reports
+pairwise duplicate precision and recall and counts repeated facts in merged
+text. It does not run database lifecycle transitions or the full worker.
+
+The ranking fixture contains 32 synthetic scenarios with separately specified
+relevance judgments and signal values. It includes controlled cases where a
+signal agrees or disagrees with the question. The runner compares relevance
+alone, the full policy, and one-signal removals. These are authored examples,
+not independently collected human annotations. Use a separately annotated
+real-world corpus before making general quality claims.
+
+## LoCoMo session retrieval
+
+LoCoMo is distributed under [CC BY-NC 4.0](https://github.com/snap-research/locomo/blob/main/LICENSE.txt).
+Use it only for permitted noncommercial purposes with attribution. The dataset
+is not committed. Cite Maharana et al., *Evaluating Very Long-Term Conversational
+Memory of LLM Agents* (2024).
+
+```sh
+curl -fL -o /tmp/locomo10.json \
+  https://raw.githubusercontent.com/snap-research/locomo/3eb6f2c585f5e1699204e3c3bdf7adc5c28cb376/data/locomo10.json
+uv run python benchmarks/harness/locomo_eval.py --dataset /tmp/locomo10.json
+```
+
+The runner verifies SHA-256
+`79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4`.
+It maps annotated dialog IDs to sessions, skips missing or unresolved evidence,
+and reports session Recall@k, MRR, and nDCG@k. The last session date is the
+reference time for freshness. Other MemGuard signals use the same constants as
+the LongMemEval adapter. This is retrieval evaluation and does not measure
+answer generation. LoCoMo content is excluded from reports.

@@ -89,11 +89,69 @@ on all 470 questions. Their inputs were constant by construction, so these
 results cannot establish their contribution on data where the signals vary.
 See the [ablation instructions](../benchmarks/README.md#individual-ranking-ablations).
 
+## Consolidation benchmark
+
+The [synthetic consolidation report](../benchmarks/results/consolidation.json)
+evaluates 12 labeled expiry cases. The shared expiry predicate selected all
+4 expired active memories with no false positives in this fixture. Exact
+content-hash matching found 6 of 11 equivalent pairs with no false positives.
+The consolidated text retained all 9 repeated fact entries, for **0% duplicate
+reduction**. The merge preserves source text and does not deduplicate semantic
+paraphrases. These measurements cover the shared predicate and text builder,
+not the full database worker or lifecycle transitions.
+
+In a separate ten-case staleness fixture, explicit expiry selected 2 of 5 stale
+active memories. Three outdated facts had no expiry and remained active. After
+simulated expiry, the labeled stale rate changed from 5/9 to 3/7 active memories.
+The selection rule cannot infer that an unexpired fact was superseded.
+
+## Synthetic labeled ranking
+
+The [labeled ranking report](../benchmarks/results/labeled_ranking.json) covers
+32 authored scenarios with variable signals. Relevance judgments are assigned
+separately from the numeric inputs. These are controlled examples, not labels
+collected from independent human annotators.
+
+| Variant | MRR | Recall@1 | nDCG@3 |
+| :--- | ---: | ---: | ---: |
+| Relevance only | 0.7500 | 0.5000 | 0.8194 |
+| Full policy | 0.7969 | 0.5781 | 0.8495 |
+| Without freshness | 0.8125 | 0.6094 | 0.8610 |
+| Without confidence | 0.7813 | 0.5469 | 0.8380 |
+| Without trust | 0.7969 | 0.5781 | 0.8495 |
+| Without provenance | 0.7969 | 0.5781 | 0.8495 |
+| Without conflict penalty | 0.7969 | 0.5781 | 0.8495 |
+
+Trust, provenance, and conflict removals each improved MRR on one case and
+degraded it on one case. Their aggregate changes cancel. Removing freshness
+improved MRR on three cases and degraded it on two. These small, deliberately
+constructed cases cannot establish real-world signal quality.
+
+## LoCoMo session retrieval
+
+The [LoCoMo report](../benchmarks/results/locomo.json) scores 1,973 questions
+from 10 conversations. Four questions had no evidence and nine had unresolved
+evidence. Dialog evidence is mapped to sessions. The experiment uses the final
+session date as the reference time and holds confidence, trust, provenance, and
+conflict constant.
+
+| Metric | BM25 | MemGuard |
+| :--- | ---: | ---: |
+| Recall@5 | 0.8308 | 0.8057 |
+| Recall@10 | 0.9079 | 0.8844 |
+| MRR | 0.7420 | 0.7172 |
+| nDCG@10 | 0.7662 | 0.7405 |
+
+The governed reranker performed worse on this setup. These scores measure
+session retrieval, not answer generation. LoCoMo is by Maharana et al. (2024)
+and is available under [CC BY-NC 4.0](https://github.com/snap-research/locomo/blob/main/LICENSE.txt).
+See [reproduction instructions](../benchmarks/README.md#locomo-session-retrieval).
+
 ## Not measured
 
-The smoke corpus does not support retrieval or consolidation metrics. Ranking
-effects from varying confidence, trust, provenance, and conflict inputs, stale-memory
-rate, duplicate reduction, and LoCoMo scores remain unmeasured. The deterministic harness makes no provider calls, so token
+The smoke corpus does not support retrieval or consolidation metrics. Real-world
+effects of independently annotated signals and full lifecycle behavior remain
+unmeasured. The deterministic harness makes no provider calls, so token
 and USD cost do not apply. No unsupported values are filled with proxies.
 
 To run the separate vertical-slice smoke report:
