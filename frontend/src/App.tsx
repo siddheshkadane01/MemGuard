@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState, type FormEvent, type ReactNo
 import {
   Activity, ArrowDownUp, ArrowRight, Check, ChevronDown, CircleAlert,
   BarChart3, Database, FileClock, Filter, Layers3, LockKeyhole,
-  LogOut, Search, ShieldCheck, Sparkles, X, GitBranch,
+  LogOut, Search, ShieldCheck, Sparkles, X, GitBranch, Copy, KeyRound, Plus,
 } from 'lucide-react'
 
 type Page = 'Overview' | 'Memories' | 'Review queue' | 'Conflicts' | 'Metrics' | 'Audit log'
@@ -24,6 +24,15 @@ type Conflict = {
 type Audit = { id: string; event_type: string; created_at: string; actor_id: string | null; memory_id?: string | null; candidate_id?: string | null; event_data: Record<string, unknown> }
 type History = { id: string; version_number: number; snapshot: Record<string, unknown>; created_at: string; change_reason: string }
 type ApiError = { error?: { code?: string; message?: string } }
+type AdminTenant = { id: string; name: string; slug: string }
+type AdminPrincipal = { id: string; name: string; email: string | null; is_active: boolean }
+type AdminApiKey = {
+  id: string; tenant_id: string; user_id: string; agent_id: string | null
+  name: string; description: string | null; key_prefix: string | null
+  scopes: string[]; expires_at: string | null; last_used_at: string | null
+  revoked_at: string | null; created_at: string
+}
+type AdminKeyCreated = AdminApiKey & { key: string }
 
 const API_BASE_URL = (import.meta.env.VITE_MEMGUARD_API_BASE_URL ?? '').replace(/\/+$/, '')
 
@@ -57,6 +66,7 @@ function shortId(id: string) { return `${id.slice(0, 8)}…${id.slice(-4)}` }
 export default function App() {
   const [page, setPage] = useState<Page>('Overview')
   const [apiKey, setApiKey] = useState(() => sessionStorage.getItem('memguard.apiKey') ?? '')
+  const [adminToken, setAdminToken] = useState(() => sessionStorage.getItem('memguard.adminToken') ?? '')
   const [keyDraft, setKeyDraft] = useState(apiKey)
   const [memories, setMemories] = useState<Memory[]>([])
   const [candidates, setCandidates] = useState<Candidate[]>([])
@@ -112,6 +122,27 @@ export default function App() {
     sessionStorage.removeItem('memguard.apiKey'); setApiKey(''); setKeyDraft('')
     setMemories([]); setCandidates([]); setConflicts([]); setAudit([])
   }
+  async function loginAdmin(username: string, password: string) {
+    const response = await fetch(`${API_BASE_URL}/api/v1/admin/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username, password }),
+    })
+    if (!response.ok) {
+      const body = await response.json().catch(() => ({})) as ApiError
+      throw new Error(body.error?.message ?? `Login failed (${response.status})`)
+    }
+    const result = await response.json() as { access_token: string }
+    sessionStorage.setItem('memguard.adminToken', result.access_token)
+    sessionStorage.removeItem('memguard.apiKey')
+    setApiKey('')
+    setKeyDraft('')
+    setAdminToken(result.access_token)
+  }
+  function logoutAdmin() {
+    sessionStorage.removeItem('memguard.adminToken')
+    setAdminToken('')
+  }
   async function reviewCandidate(candidate: Candidate, decision: 'admit' | 'reject') {
     try {
       await request(`/memories/candidates/${candidate.id}/review`, apiKey, {
@@ -143,7 +174,8 @@ export default function App() {
     } catch (cause) { setError(cause instanceof Error ? cause.message : 'Memory could not be flagged.') }
   }
 
-  if (!apiKey) return <ConnectScreen draft={keyDraft} setDraft={setKeyDraft} onSubmit={saveKey} />
+  if (adminToken) return <AdminDashboard token={adminToken} onLogout={logoutAdmin} />
+  if (!apiKey) return <ConnectScreen draft={keyDraft} setDraft={setKeyDraft} onSubmit={saveKey} onAdminLogin={loginAdmin} />
 
   return (
     <div className="app-shell">
@@ -182,8 +214,20 @@ export default function App() {
   )
 }
 
-function ConnectScreen({ draft, setDraft, onSubmit }: { draft: string; setDraft: (value: string) => void; onSubmit: (event: FormEvent) => void }) {
-  return <div className="connect-page"><div className="connect-card"><div className="brand connect-brand"><div className="brand-mark"><span /></div><span>memguard</span></div><div className="connect-eyebrow"><span className="live-dot" /> MEMORY INFRASTRUCTURE</div><h1>Memory for future<br /><em>interactions.</em></h1><p>MemGuard gives your agents a persistent memory layer across interactions. Connect to the dashboard to see what they remember and review proposed changes.</p><form onSubmit={onSubmit}><label htmlFor="api-key">API key</label><input id="api-key" type="password" autoComplete="off" placeholder="mg_live_…" value={draft} onChange={(event) => setDraft(event.target.value)} /><button className="primary-button" type="submit">Connect securely <ArrowRight size={16} /></button></form><div className="connect-foot"><LockKeyhole size={14} /> Key is kept in this browser session only</div>
+function ConnectScreen({ draft, setDraft, onSubmit, onAdminLogin }: { draft: string; setDraft: (value: string) => void; onSubmit: (event: FormEvent) => void; onAdminLogin: (username: string, password: string) => Promise<void> }) {
+  const [adminMode, setAdminMode] = useState(false)
+  const [username, setUsername] = useState('')
+  const [password, setPassword] = useState('')
+  const [loginError, setLoginError] = useState('')
+  const [loginBusy, setLoginBusy] = useState(false)
+  async function submitAdminLogin(event: FormEvent) {
+    event.preventDefault()
+    setLoginBusy(true); setLoginError('')
+    try { await onAdminLogin(username, password) }
+    catch (cause) { setLoginError(cause instanceof Error ? cause.message : 'Admin sign-in failed.') }
+    finally { setLoginBusy(false) }
+  }
+  return <div className="connect-page"><div className="connect-card"><div className="brand connect-brand"><div className="brand-mark"><span /></div><span>memguard</span></div><div className="connect-eyebrow"><span className="live-dot" /> MEMORY INFRASTRUCTURE</div><h1>{adminMode ? <>Admin <em>access.</em></> : <>Memory for future<br /><em>interactions.</em></>}</h1><p>{adminMode ? 'Sign in to manage tenant API keys and their access.' : 'MemGuard gives your agents a persistent memory layer across interactions. Connect to the dashboard to see what they remember and review proposed changes.'}</p>{adminMode ? <form onSubmit={(event) => void submitAdminLogin(event)}><label htmlFor="admin-username">Username</label><input id="admin-username" autoComplete="username" value={username} onChange={(event) => setUsername(event.target.value)} required /><label htmlFor="admin-password">Password</label><input id="admin-password" type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} required />{loginError && <div className="admin-login-error" role="alert">{loginError}</div>}<button className="primary-button" type="submit" disabled={loginBusy}>{loginBusy ? 'Signing in…' : 'Sign in securely'} <ArrowRight size={16} /></button><button className="admin-switch" type="button" onClick={() => { setAdminMode(false); setLoginError('') }}>Connect with an API key instead</button></form> : <><form onSubmit={onSubmit}><label htmlFor="api-key">API key</label><input id="api-key" type="password" autoComplete="off" placeholder="mg_live_…" value={draft} onChange={(event) => setDraft(event.target.value)} /><button className="primary-button" type="submit">Connect securely <ArrowRight size={16} /></button></form><div className="connect-foot"><LockKeyhole size={14} /> Key is kept in this browser session only</div><button className="admin-switch" type="button" onClick={() => setAdminMode(true)}>Administrator? Sign in to manage API keys <ArrowRight size={14} /></button></>}
     <section className="enterprise-intro" aria-labelledby="enterprise-title">
       <h2 id="enterprise-title">How your memory layer works</h2>
       <p>Your applications and AI agents can carry useful context into future interactions through MemGuard.</p>
@@ -196,6 +240,169 @@ function ConnectScreen({ draft, setDraft, onSubmit }: { draft: string; setDraft:
       </ol>
     </section>
     </div><div className="connect-side"><div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="connect-art"><div className="art-node art-core"><ShieldCheck size={28} /></div><div className="art-node art-a"><Database size={19} /></div><div className="art-node art-b"><Sparkles size={19} /></div><div className="art-node art-c"><Activity size={19} /></div><div className="art-line line-a" /><div className="art-line line-b" /><div className="art-line line-c" /><div className="art-caption">Context that carries forward.<br />A clear view of memory.</div></div><div className="connect-version">MEMGUARD / CONTROL PLANE</div></div></div>
+}
+
+async function adminRequest<T>(path: string, token: string, init: RequestInit = {}): Promise<T> {
+  const response = await fetch(`${API_BASE_URL}/api/v1/admin${path}`, {
+    ...init,
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', ...init.headers },
+  })
+  if (!response.ok) {
+    const body = await response.json().catch(() => ({})) as ApiError
+    throw new Error(body.error?.message ?? `Request failed (${response.status})`)
+  }
+  return response.json() as Promise<T>
+}
+
+function AdminDashboard({ token, onLogout }: { token: string; onLogout: () => void }) {
+  const [tenantIdDraft, setTenantIdDraft] = useState('')
+  const [tenant, setTenant] = useState<AdminTenant | null>(null)
+  const [users, setUsers] = useState<AdminPrincipal[]>([])
+  const [agents, setAgents] = useState<AdminPrincipal[]>([])
+  const [keys, setKeys] = useState<AdminApiKey[]>([])
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const [success, setSuccess] = useState('')
+  const [formOpen, setFormOpen] = useState(false)
+  const [name, setName] = useState('')
+  const [description, setDescription] = useState('')
+  const [userId, setUserId] = useState('')
+  const [agentId, setAgentId] = useState('')
+  const [scopes, setScopes] = useState<string[]>(['memory:read'])
+  const [expiry, setExpiry] = useState('')
+  const [createdKey, setCreatedKey] = useState('')
+  const [copyStatus, setCopyStatus] = useState('')
+
+  const loadTenant = useCallback(async (id = tenantIdDraft.trim()) => {
+    if (!id) { setError('Enter the tenant UUID to manage its API keys.'); return }
+    setBusy(true); setError(''); setSuccess(''); setCreatedKey('')
+    try {
+      const [tenantResult, userResult, agentResult, keyResult] = await Promise.all([
+        adminRequest<AdminTenant>(`/tenants/${encodeURIComponent(id)}`, token),
+        adminRequest<AdminPrincipal[]>(`/tenants/${encodeURIComponent(id)}/users`, token),
+        adminRequest<AdminPrincipal[]>(`/tenants/${encodeURIComponent(id)}/agents`, token),
+        adminRequest<AdminApiKey[]>(`/tenants/${encodeURIComponent(id)}/api-keys`, token),
+      ])
+      setTenant(tenantResult); setUsers(userResult); setAgents(agentResult); setKeys(keyResult)
+      setTenantIdDraft(id)
+    } catch (cause) { setError(cause instanceof Error ? cause.message : 'Tenant data could not be loaded.') }
+    finally { setBusy(false) }
+  }, [tenantIdDraft, token])
+
+  async function submitCreateKey(event: FormEvent) {
+    event.preventDefault()
+    if (!tenant) return
+    setBusy(true); setError(''); setSuccess('')
+    try {
+      const payload = {
+        user_id: userId,
+        agent_id: agentId || null,
+        name: name.trim(),
+        description: description.trim() || null,
+        scopes,
+        expires_at: expiry ? new Date(expiry).toISOString() : null,
+      }
+      const result = await adminRequest<AdminKeyCreated>(`/tenants/${tenant.id}/api-keys`, token, {
+        method: 'POST', body: JSON.stringify(payload),
+      })
+      setName(''); setDescription(''); setExpiry(''); setAgentId(''); setScopes(['memory:read'])
+      await loadTenant(tenant.id)
+      setCreatedKey(result.key)
+      setSuccess('API key created. Copy it now; it will only be shown once.')
+    } catch (cause) { setError(cause instanceof Error ? cause.message : 'API key could not be created.') }
+    finally { setBusy(false) }
+  }
+
+  async function revokeKey(key: AdminApiKey) {
+    if (!tenant || !window.confirm(`Revoke "${key.name}"? Applications using it will lose access immediately.`)) return
+    setBusy(true); setError(''); setSuccess('')
+    try {
+      await adminRequest<AdminApiKey>(`/tenants/${tenant.id}/api-keys/${key.id}/revoke`, token, { method: 'POST' })
+      setSuccess(`${key.name} was revoked.`)
+      await loadTenant(tenant.id)
+    } catch (cause) { setError(cause instanceof Error ? cause.message : 'API key could not be revoked.') }
+    finally { setBusy(false) }
+  }
+
+  async function rotateKey(key: AdminApiKey) {
+    if (!tenant || !window.confirm(`Rotate "${key.name}"? The current key will stop working immediately.`)) return
+    setBusy(true); setError(''); setSuccess('')
+    try {
+      const replacement = await adminRequest<AdminKeyCreated>(`/tenants/${tenant.id}/api-keys/${key.id}/rotate`, token, {
+        method: 'POST',
+        body: JSON.stringify({
+          user_id: key.user_id,
+          agent_id: key.agent_id,
+          name: key.name,
+          description: key.description,
+          scopes: key.scopes,
+          expires_at: key.expires_at,
+        }),
+      })
+      await loadTenant(tenant.id)
+      setCreatedKey(replacement.key)
+      setSuccess('API key rotated. Copy the replacement key now; it will only be shown once.')
+    } catch (cause) { setError(cause instanceof Error ? cause.message : 'API key could not be rotated.') }
+    finally { setBusy(false) }
+  }
+
+  async function copyCreatedKey() {
+    try {
+      await navigator.clipboard.writeText(createdKey)
+      setCopyStatus('Copied to clipboard')
+      window.setTimeout(() => setCopyStatus(''), 1800)
+    } catch { setCopyStatus('Clipboard access unavailable; select and copy the key manually.') }
+  }
+
+  function toggleScope(scope: string) {
+    setScopes((current) => current.includes(scope) ? current.filter((value) => value !== scope) : [...current, scope])
+  }
+
+  return <div className="admin-shell">
+    <aside className="admin-sidebar">
+      <div className="brand"><div className="brand-mark"><span /></div><span>memguard</span><span className="brand-beta">ADMIN</span></div>
+      <div className="admin-nav-label">CONTROL PLANE</div>
+      <div className="admin-nav-item selected"><KeyRound size={17} /><span>API keys</span></div>
+      <div className="admin-sidebar-bottom"><div className="system-card"><span className="live-dot" /><div><strong>Admin session</strong><small>JWT authenticated</small></div><ShieldCheck size={16} /></div><button className="account-row" onClick={onLogout}><div className="account-avatar">A</div><div className="account-copy"><strong>Administrator</strong><span>Sign out securely</span></div><LogOut size={15} /></button></div>
+    </aside>
+    <main className="admin-main">
+      <header className="topbar"><div className="breadcrumb"><span>Administration</span><span className="crumb-slash">/</span><strong>API keys</strong></div><div className="top-actions"><div className="secure-label"><LockKeyhole size={13} /> Admin-only access</div><button className="icon-button" title="Sign out" onClick={onLogout}><LogOut size={16} /></button></div></header>
+      <div className="admin-content">
+        <div className="page-heading"><div><div className="eyebrow">CREDENTIAL MANAGEMENT</div><h1>API keys</h1><p>Issue and revoke tenant-scoped <code>mg_live_…</code> keys. New keys are shown only once.</p></div></div>
+        <section className="panel admin-tenant-panel">
+          <div className="panel-heading"><div><h2>Select a tenant</h2><p>Use the tenant UUID from the customer request.</p></div><div className="admin-tenant-icon"><Database size={17} /></div></div>
+          <form className="admin-tenant-form" onSubmit={(event) => { event.preventDefault(); void loadTenant() }}>
+            <label htmlFor="tenant-uuid">Tenant UUID</label><input id="tenant-uuid" value={tenantIdDraft} onChange={(event) => setTenantIdDraft(event.target.value)} placeholder="00000000-0000-0000-0000-000000000000" />
+            <button className="primary-button" type="submit" disabled={busy}>{busy ? 'Loading…' : 'Load tenant'} <ArrowRight size={15} /></button>
+          </form>
+          {tenant && <div className="admin-tenant-summary"><div className="workspace-avatar">{tenant.name.slice(0, 1).toUpperCase()}</div><div><strong>{tenant.name}</strong><span>{tenant.slug} · {tenant.id}</span></div><span className="admin-key-count">{keys.length} keys</span></div>}
+        </section>
+        {error && <div className="error-banner"><CircleAlert size={17} /><span>{error}</span><button onClick={() => setError('')}><X size={15} /></button></div>}
+        {success && <div className="admin-success-banner"><Check size={16} /><span>{success}</span><button onClick={() => setSuccess('')}><X size={15} /></button></div>}
+        {createdKey && <section className="admin-reveal-panel" aria-live="polite"><div className="admin-reveal-icon"><KeyRound size={19} /></div><div className="admin-reveal-copy"><strong>Copy this key now</strong><p>MemGuard cannot show the full key again after you dismiss this panel.</p><code>{createdKey}</code>{copyStatus && <small>{copyStatus}</small>}</div><div className="admin-reveal-actions"><button className="secondary-button" onClick={() => void copyCreatedKey()}><Copy size={15} /> Copy key</button><button className="icon-button" title="Dismiss one-time key" onClick={() => { setCreatedKey(''); setCopyStatus('') }}><X size={16} /></button></div></section>}
+        {tenant && <section className="panel admin-keys-panel">
+          <div className="panel-heading"><div><h2>Issued keys</h2><p>Manage credentials for {tenant.name}.</p></div><button className="primary-button admin-create-button" onClick={() => setFormOpen((value) => !value)}><Plus size={15} /> {formOpen ? 'Close form' : 'Generate key'}</button></div>
+          {formOpen && <form className="admin-key-form" onSubmit={(event) => void submitCreateKey(event)}>
+            <div className="admin-form-grid">
+              <div><label htmlFor="key-name">Key name</label><input id="key-name" value={name} onChange={(event) => setName(event.target.value)} placeholder="Production integration" required maxLength={100} /></div>
+              <div><label htmlFor="key-user">User</label><select id="key-user" value={userId} onChange={(event) => setUserId(event.target.value)} required><option value="">Select a user</option>{users.map((user) => <option key={user.id} value={user.id}>{user.name}{user.email ? ` · ${user.email}` : ''}</option>)}</select></div>
+              <div><label htmlFor="key-agent">Agent (optional)</label><select id="key-agent" value={agentId} onChange={(event) => setAgentId(event.target.value)}><option value="">No specific agent</option>{agents.map((agent) => <option key={agent.id} value={agent.id}>{agent.name}</option>)}</select></div>
+              <div><label htmlFor="key-expiry">Expiration (optional)</label><input id="key-expiry" type="datetime-local" value={expiry} onChange={(event) => setExpiry(event.target.value)} /></div>
+              <div className="admin-form-wide"><label htmlFor="key-description">Description (optional)</label><input id="key-description" value={description} onChange={(event) => setDescription(event.target.value)} placeholder="Purpose or request reference" maxLength={500} /></div>
+            </div>
+            <fieldset className="admin-scopes"><legend>Access scopes</legend><div className="admin-scope-grid">{['memory:read', 'memory:tenant_shared', 'memory:admin', 'memory:destructive'].map((scope) => <label key={scope}><input type="checkbox" checked={scopes.includes(scope)} onChange={() => toggleScope(scope)} /> <code>{scope}</code></label>)}</div><p className="admin-scope-help">Tenant-shared expands memory visibility; admin bypasses memory visibility filters; destructive enables destructive MCP tools when configured.</p></fieldset>
+            <div className="admin-form-footer"><span>Key material is stored only as a keyed digest.</span><button className="primary-button" type="submit" disabled={busy || !userId || scopes.length === 0}>{busy ? 'Generating…' : 'Generate API key'} <ArrowRight size={15} /></button></div>
+          </form>}
+          {keys.length === 0 ? <div className="admin-empty"><KeyRound size={22} /><strong>No API keys yet</strong><span>Create the first key for this tenant.</span></div> : <div className="admin-key-list">{keys.map((key) => {
+            const expired = key.expires_at ? new Date(key.expires_at).getTime() <= Date.now() : false
+            const state = key.revoked_at ? 'Revoked' : expired ? 'Expired' : 'Active'
+            return <article className="admin-key-row" key={key.id}><div className={`admin-key-symbol ${state.toLowerCase()}`}><KeyRound size={17} /></div><div className="admin-key-main"><div className="admin-key-title"><strong>{key.name}</strong><span className={`admin-key-status ${state.toLowerCase()}`}>{state}</span></div><div className="admin-key-prefix"><code>mg_live_{key.key_prefix ?? '••••••••'}…</code><span>Created {dateLabel(key.created_at)}</span></div><div className="admin-key-scopes">{key.scopes.map((scope) => <span key={scope}>{scope}</span>)}</div>{key.description && <p className="admin-key-description">{key.description}</p>}<small>User {shortId(key.user_id)}{key.agent_id ? ` · Agent ${shortId(key.agent_id)}` : ''}{key.expires_at ? ` · Expires ${dateLabel(key.expires_at)}` : ' · No expiry'}</small></div>{state === 'Active' && <div className="admin-key-actions"><button className="admin-rotate-button" disabled={busy} onClick={() => void rotateKey(key)}>Rotate</button><button className="admin-revoke-button" disabled={busy} onClick={() => void revokeKey(key)}>Revoke</button></div>}</article>
+          })}</div>}
+        </section>}
+        <footer className="footer"><span>MemGuard control plane</span><span>Key secrets are never persisted or logged</span></footer>
+      </div>
+    </main>
+  </div>
 }
 
 function PageHeader({ eyebrow, title, description, action }: { eyebrow: string; title: string; description: string; action?: ReactNode }) {
