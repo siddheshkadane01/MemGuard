@@ -10,6 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from memguard import __version__
 from memguard.api.errors import register_exception_handlers
+from memguard.api.routes.admin import router as admin_router
 from memguard.api.routes.audit import router as audit_router
 from memguard.api.routes.candidates import router as candidates_router
 from memguard.api.routes.conflicts import router as conflicts_router
@@ -82,6 +83,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(erasure_router, prefix="/api/v1")
     app.include_router(memories_router, prefix="/api/v1")
     app.include_router(audit_router, prefix="/api/v1")
+    app.include_router(admin_router, prefix="/api/v1")
 
     return app
 
