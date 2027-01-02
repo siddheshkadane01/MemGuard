@@ -41,6 +41,10 @@ class Settings(BaseSettings):
 
     # Auth bootstrap (hashed API keys — implemented in M05)
     api_key_pepper: SecretStr | None = None
+    admin_username: str | None = None
+    admin_password: SecretStr | None = None
+    admin_jwt_secret: SecretStr | None = None
+    admin_jwt_expiry_minutes: int = Field(default=480, ge=15, le=1440)
 
     # Providers (ADR-0001 default: OpenAI)
     llm_provider: str = "openai"
